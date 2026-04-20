@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SENDBOOSTER 직진 2센터</title>
+
+<!-- PWA 설정 -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="직진2센터">
+<meta name="application-name" content="직진2센터">
+<meta name="theme-color" content="#1a6ef5">
+<meta name="description" content="SENDBOOSTER 직진 2센터 운영 가이드">
+
+<!-- 홈화면 아이콘 (iOS) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6ef5'/><text y='.9em' font-size='70' x='50%' text-anchor='middle'>📦</text></svg>">
+
+<!-- manifest (인라인) -->
+<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;SENDBOOSTER 직진 2센터&quot;,&quot;short_name&quot;:&quot;직진2센터&quot;,&quot;description&quot;:&quot;직진 2센터 운영 가이드&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#f5f5f0&quot;,&quot;theme_color&quot;:&quot;%231a6ef5&quot;,&quot;orientation&quot;:&quot;portrait&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%231a6ef5'/><text y='.85em' font-size='360' x='50%' text-anchor='middle'>📦</text></svg>&quot;,&quot;sizes&quot;:&quot;512x512&quot;,&quot;type&quot;:&quot;image/svg+xml&quot;,&quot;purpose&quot;:&quot;any maskable&quot;}]}">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#c8c8c4;display:flex;justify-content:center;padding:16px;min-height:100vh}
+.phone{width:360px;background:#f5f5f0;border-radius:40px;border:8px solid #1a1a1a;overflow:hidden;display:flex;flex-direction:column;height:800px;box-shadow:0 24px 64px rgba(0,0,0,.4);position:relative}
+.sbar{background:#fff;padding:10px 20px 5px;display:flex;justify-content:space-between;font-size:11px;color:#888;flex-shrink:0}
+.scr{display:none;flex-direction:column;flex:1;overflow:hidden}
+.scr.on{display:flex}
+.hdr{background:#fff;padding:10px 12px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-shrink:0}
+.htitle{font-size:14px;font-weight:700;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.cnt{flex:1;overflow-y:auto;padding:10px}
+.bnav{background:#fff;border-top:1px solid #eee;display:flex;padding:6px 0 14px;flex-shrink:0}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:2px 0}
+.niico{font-size:17px}.nilbl{font-size:9px;color:#aaa}
+.ni.active .nilbl{color:#1a6ef5}
+:root{
+  --blue:#1a6ef5;--blue-l:#e8f0ff;--blue-d:#0c44a0;
+  --red:#e74c3c;--red-l:#ffe8e8;
+  --amber:#f0a500;--amber-l:#fff4d6;--amber-d:#9a6200;
+  --green:#27ae60;--green-l:#e8f8e8;--green-d:#1a7a1a;
+  --purple:#6c4ec0;--purple-l:#ede8ff;--purple-d:#3c2480;
+  --teal:#0a9e9e;--teal-l:#e0f8f8;--teal-d:#076060;
+  --gray:#888;--gray-l:#f0f0ec;--gray-d:#444;
+}
+
+/* LOGIN */
+.lwrap{display:flex;flex-direction:column;align-items:center;padding:22px 18px 12px}
+.llogo{width:52px;height:52px;border-radius:16px;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px}
+.ltitle{font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:2px}
+.lsub{font-size:11px;color:var(--gray);margin-bottom:16px}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%;margin-bottom:14px}
+.mbtn{background:#fff;border:1.5px solid #e8e8e8;border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:all .15s}
+.mbtn.sel{border:2px solid var(--blue);background:var(--blue-l)}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.av-r{background:var(--red-l);color:var(--red)}.av-b{background:var(--blue-l);color:var(--blue-d)}
+.av-g{background:var(--green-l);color:var(--green-d)}.av-a{background:var(--amber-l);color:var(--amber-d)}
+.mname{font-size:12px;font-weight:700;color:#1a1a1a}
+.mrole{font-size:9px;color:var(--gray);text-align:center;line-height:1.3}
+.gbadge{font-size:9px;padding:1px 6px;border-radius:10px;font-weight:600;margin-top:1px}
+.g1{background:#ffe8e8;color:#c0392b}.g2{background:#e8f0ff;color:#0c44a0}
+.g3{background:#e8f8e8;color:#1a7a1a}.g4{background:#f5f0ff;color:#5b3caa}.g5{background:#f0f0ec;color:#666}
+.g6{background:#fff0e8;color:#c05000}
+.g7{background:#e8fff0;color:#007040}
+.psec{width:100%;display:none}.psec.on{display:block}
+.plbl{font-size:12px;color:#555;text-align:center;margin-bottom:8px;font-weight:500}
+.pdots{display:flex;justify-content:center;gap:12px;margin-bottom:12px}
+.pdot{width:13px;height:13px;border-radius:50%;border:2px solid #ccc;background:transparent;transition:all .15s}
+.pdot.f{background:var(--blue);border-color:var(--blue)}
+.ppad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pkey{background:#fff;border:1.5px solid #eee;border-radius:10px;padding:12px;font-size:18px;font-weight:500;text-align:center;cursor:pointer;color:#1a1a1a;user-select:none}
+.pkey:active{background:#f0f0f0;transform:scale(.96)}
+.pkey.del{font-size:13px;color:var(--gray)}.pkey.emp{background:transparent;border-color:transparent;cursor:default}
+.perr{font-size:11px;color:var(--red);text-align:center;margin-top:6px;min-height:14px}
+
+/* BUTTONS */
+.abtn{background:var(--blue);color:#fff;border:none;border-radius:18px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+.gbtn{background:var(--green-l);color:var(--green-d);border:none;border-radius:18px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer}
+.lbtn{background:none;border:1.5px solid #ddd;border-radius:8px;padding:4px 8px;font-size:11px;color:var(--gray);cursor:pointer;white-space:nowrap}
+.rbtn{background:var(--red-l);color:var(--red);border:none;border-radius:18px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer}
+.notif-btn{position:relative;background:none;border:none;cursor:pointer;padding:4px;font-size:20px;line-height:1}
+.nbadge{position:absolute;top:0;right:0;width:16px;height:16px;background:var(--red);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff}
+.nbadge.on{display:flex}
+
+/* PANELS */
+.panel{background:#fff;border-radius:12px;border:1px solid #eee;margin-bottom:8px;padding:11px 13px}
+.pnltitle{font-size:10px;color:var(--gray);margin-bottom:8px;font-weight:700;letter-spacing:.4px}
+.stats4{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.sbox{background:#f8f8f6;border-radius:8px;padding:9px;text-align:center}
+.snum{font-size:20px;font-weight:700;color:#1a1a1a}.slbl{font-size:9px;color:var(--gray);margin-top:1px}
+.arow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f2f2f2;cursor:pointer}
+.arow:last-child{border-bottom:none}
+
+/* TABS */
+.tab-bar{display:flex;gap:0;background:#f0f0ec;border-radius:10px;padding:3px;margin-bottom:10px}
+.tab-btn{flex:1;padding:6px 4px;font-size:11px;font-weight:600;color:var(--gray);background:none;border:none;border-radius:7px;cursor:pointer;text-align:center}
+.tab-btn.on{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* TOGGLE */
+.filter-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:10px;border:1px solid #eee;padding:8px 12px;margin-bottom:8px}
+.toggle{width:40px;height:22px;background:#ddd;border-radius:11px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--blue)}
+.tknob{width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on .tknob{left:20px}
+
+/* LEGEND */
+.lgnd{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.lgnd-i{display:flex;align-items:center;gap:3px;font-size:10px;color:#555}
+.ldot{width:6px;height:6px;border-radius:50%}
+
+/* CALENDAR */
+.cnav{background:none;border:1.5px solid #ddd;border-radius:7px;padding:3px 9px;font-size:12px;cursor:pointer;color:#1a1a1a}
+.cmth{font-size:14px;font-weight:700;color:#1a1a1a}
+.drow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:2px}
+.dcell{font-size:10px;color:#aaa;text-align:center;padding:2px 0;font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cc{min-height:62px;background:#fff;border-radius:7px;border:1px solid #eee;padding:3px;display:flex;flex-direction:column;gap:1px;cursor:pointer}
+.cc.emp{background:transparent;border-color:transparent;cursor:default}
+.cc.tod{border:2px solid var(--blue)}.cc.sel{border:2px solid var(--blue);background:var(--blue-l)}
+.dn{font-size:10px;color:#888;text-align:center;line-height:1.5}
+.tod .dn{color:var(--blue);font-weight:700}.sun .dn{color:var(--red)}.sat .dn{color:var(--blue)}
+.pill{font-size:7px;border-radius:3px;padding:1.5px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;line-height:1.5}
+.p-an{background:var(--red-l);color:var(--red)}.p-wo{background:var(--purple-l);color:var(--purple-d)}
+.p-ao{background:var(--amber-l);color:var(--amber-d)}.p-ce{background:var(--green-l);color:var(--green-d)}
+.p-op{background:var(--teal-l);color:var(--teal-d)}.p-my{background:#f5f0ff;color:#5b3caa}
+.mpill{font-size:8px;color:#bbb;text-align:right;padding-right:2px}
+
+/* DETAIL PANEL */
+.dpnl{background:#fff;border-radius:12px;border:1px solid #eee;margin-top:8px;overflow:hidden}
+.dphdr{padding:8px 13px;border-bottom:1px solid #eee;font-size:12px;font-weight:700;color:#1a1a1a;display:flex;align-items:center;justify-content:space-between}
+.dpi{display:flex;align-items:flex-start;gap:8px;padding:8px 13px;border-bottom:1px solid #f5f5f5;cursor:pointer}
+.dpi:last-child{border-bottom:none}.dpi:hover{background:#fafaf8}
+.dbar{width:3px;border-radius:2px;flex-shrink:0;margin-top:2px;min-height:24px}
+.db-an{background:var(--red)}.db-wo{background:var(--purple)}.db-ao{background:var(--amber)}
+.db-ce{background:var(--green)}.db-op{background:var(--teal)}.db-my{background:var(--purple-d)}
+.dname{font-size:12px;font-weight:600;color:#1a1a1a}
+.dsub{font-size:10px;color:var(--gray);margin-top:2px}
+.dtag{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;flex-shrink:0}
+.bx-an{background:var(--red-l);color:var(--red)}.bx-wo{background:var(--purple-l);color:var(--purple-d)}
+.bx-ao{background:var(--amber-l);color:var(--amber-d)}.bx-ce{background:var(--green-l);color:var(--green-d)}
+.bx-op{background:var(--teal-l);color:var(--teal-d)}.bx-my{background:#f5f0ff;color:#5b3caa}
+.empd{padding:14px;font-size:12px;color:#bbb;text-align:center}
+
+/* INLINE CHECKLIST (캘린더 하단) */
+.inline-cl{background:#f8f5ff;border-radius:10px;border:1px solid #e0d8f8;margin-top:6px;padding:10px 12px}
+.inline-cl-title{font-size:11px;font-weight:700;color:var(--purple-d);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.icl-row{display:flex;align-items:center;gap:7px;padding:4px 0}
+.chk{width:17px;height:17px;border-radius:5px;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .15s}
+.chk.done{background:var(--blue);border-color:var(--blue)}
+.chk-lbl{font-size:11px;color:#1a1a1a;flex:1}.chk-lbl.done{text-decoration:line-through;color:#bbb}
+.icl-add{display:flex;gap:5px;margin-top:6px}
+.icl-inp{flex:1;padding:5px 8px;border-radius:7px;border:1px solid #e0d8f8;font-size:11px;background:#fff}
+
+/* MODAL */
+.modal-wrap{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:100}
+.modal-wrap.on{display:flex}
+.modal{background:#fff;border-radius:20px 20px 0 0;width:100%;max-height:88%;overflow-y:auto;padding:14px}
+.modal-handle{width:36px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 12px}
+.modal-title{font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:3px}
+.modal-sub{font-size:11px;color:var(--gray);margin-bottom:10px}
+.modal-sec{font-size:10px;font-weight:700;color:var(--gray);letter-spacing:.4px;margin:10px 0 6px}
+.nbox{border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5;margin-bottom:8px}
+.nbox.blue{background:var(--blue-l);color:var(--blue-d)}.nbox.amber{background:var(--amber-l);color:var(--amber-d)}
+.nbox.green{background:var(--green-l);color:var(--green-d)}.nbox.teal{background:var(--teal-l);color:var(--teal-d)}
+.img-ph{background:#f0f0ec;border-radius:10px;height:90px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb;margin-bottom:8px;border:1.5px dashed #ddd}
+.chk-row2{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f5f5f5}
+.chk-row2:last-child{border-bottom:none}
+
+/* MANUAL */
+.ptabs{display:flex;gap:5px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none;padding-bottom:2px}
+.ptabs::-webkit-scrollbar{display:none}
+.ptab{background:#fff;border:1.5px solid #eee;border-radius:20px;padding:5px 12px;font-size:11px;font-weight:600;color:var(--gray);cursor:pointer;white-space:nowrap;flex-shrink:0}
+.ptab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.mc{background:#fff;border-radius:12px;border:1px solid #eee;margin-bottom:8px;overflow:hidden}
+.mc-hdr{padding:11px 13px;display:flex;align-items:center;gap:9px;cursor:pointer}
+.mc-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.mc-body{padding:10px 13px 12px;border-top:1px solid #f5f5f5;display:none}
+.mc-body.open{display:block}
+.caut-row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #f8f8f8}
+.caut-row:last-child{border-bottom:none}
+.caut-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px}
+/* 매뉴얼 단계형 */
+.step-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f5;align-items:flex-start}
+.step-row:last-child{border-bottom:none}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--blue-l);color:var(--blue-d);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-img{width:100%;border-radius:8px;background:var(--gray-l);height:70px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#bbb;margin-top:6px;border:1px dashed #ddd}
+.step-video{width:100%;border-radius:8px;background:#f0f8ff;height:70px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--teal-d);margin-top:6px;border:1px dashed var(--teal);gap:6px}
+
+/* CHECKLIST */
+.cl-card{background:#fff;border-radius:12px;border:1px solid #eee;margin-bottom:8px;overflow:hidden}
+.cl-hdr{padding:11px 13px;display:flex;align-items:center;gap:9px;cursor:pointer}
+.cl-body{padding:10px 13px 12px;border-top:1px solid #f5f5f5;display:none}
+.cl-body.open{display:block}
+.pbar{height:4px;background:#eee;border-radius:2px;margin:5px 0 2px}
+.pfill{height:100%;background:var(--blue);border-radius:2px;transition:width .3s}
+.cl-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid #f8f8f8}
+.cl-row:last-child{border-bottom:none}
+.lbadge{font-size:9px;padding:1px 6px;border-radius:8px;background:var(--teal-l);color:var(--teal-d);font-weight:600;margin-left:4px;cursor:pointer}
+
+/* HIST */
+.hist-row{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid #f2f2f2}
+.hist-row:last-child{border-bottom:none}
+.hico{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.hused{opacity:.45}
+
+/* NOTIF */
+.notif-item{display:flex;gap:10px;padding:10px 13px;border-bottom:1px solid #f5f5f5;align-items:flex-start}
+.notif-item.unread{background:#f8f9ff}
+.notif-item:last-child{border-bottom:none}
+.ndot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+
+/* SEARCH */
+.search-bar{display:flex;gap:6px;margin-bottom:10px}
+.search-inp{flex:1;padding:8px 12px;border-radius:20px;border:1.5px solid #e0e0e0;font-size:12px;background:#fff}
+.search-inp:focus{outline:none;border-color:var(--blue)}
+.search-result{background:var(--blue-l);border-radius:8px;padding:6px 10px;font-size:11px;color:var(--blue-d);margin-bottom:8px}
+
+/* FORM */
+.flbl{font-size:10px;font-weight:700;color:#aaa;letter-spacing:.5px;margin:10px 0 5px 2px}
+.fsel{width:100%;padding:9px;border-radius:9px;border:1.5px solid #e0e0e0;font-size:12px;background:#fff;color:#1a1a1a}
+.finp{width:100%;padding:9px;border-radius:9px;border:1.5px solid #e0e0e0;font-size:12px;background:#fff;color:#1a1a1a}
+.ftarea{width:100%;padding:9px;border-radius:9px;border:1.5px solid #e0e0e0;font-size:12px;background:#fff;color:#1a1a1a;resize:none}
+.submit-btn{width:100%;padding:12px;border-radius:11px;background:var(--blue);color:#fff;border:none;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px}
+
+/* ── 시작/로그인/가입 ── */
+.start-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:0 28px}
+.start-logo{width:64px;height:64px;border-radius:20px;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:14px}
+.start-title{font-size:26px;font-weight:800;color:#1a1a1a;margin-bottom:4px;letter-spacing:-.5px}
+.start-sub{font-size:12px;color:var(--gray);margin-bottom:36px}
+.full-btn{width:100%;padding:14px;border-radius:13px;border:none;font-size:14px;font-weight:700;cursor:pointer}
+.full-btn.primary{background:var(--blue);color:#fff}
+.full-btn.secondary{background:var(--gray-l);color:var(--gray-d);margin-top:10px}
+.divider-row{display:flex;align-items:center;gap:10px;margin:14px 0;color:#ccc;font-size:11px;width:100%}
+.divider-row::before,.divider-row::after{content:'';flex:1;height:1px;background:#eee}
+.mem-pick{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #eee;border-radius:12px;padding:10px 12px;cursor:pointer;margin-bottom:7px;transition:all .15s}
+.mem-pick.sel{border-color:var(--blue);background:var(--blue-l)}
+/* ── 카테고리 탭 ── */
+.cattabs{display:flex;gap:5px;overflow-x:auto;margin:8px 0 6px;scrollbar-width:none;padding-bottom:2px}
+.cattabs::-webkit-scrollbar{display:none}
+.cattab{background:#f0f0ec;border:none;border-radius:16px;padding:5px 11px;font-size:10px;font-weight:700;color:var(--gray);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s}
+.cattab.on{background:var(--purple-l);color:var(--purple-d)}
+.subcattab.on{background:var(--teal-l);color:var(--teal-d)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="sbar"><span>9:41</span><span>◼◼◼</span></div>
+
+  <!-- ① 시작 화면 -->
+  <div class="scr on" id="s-start">
+    <div class="cnt"><div class="start-wrap">
+      <div class="start-logo">📦</div>
+      <div style="font-size:11px;font-weight:700;color:var(--blue);letter-spacing:2px;margin-bottom:2px">SENDBOOSTER</div>
+      <div class="start-title">직진 2센터</div>
+      <div class="start-sub">운영 가이드</div>
+      <button class="full-btn primary" onclick="goLoginScreen()">로그인</button>
+      <div class="divider-row">또는</div>
+      <button class="full-btn secondary" onclick="show('s-signup');document.getElementById('su-msg').textContent=''">신규 가입 신청</button>
+      <div style="font-size:11px;color:#bbb;margin-top:12px;text-align:center">가입 후 관리자 승인이 필요합니다</div>
+    </div></div>
+  </div>
+
+  <!-- ② 로그인 -->
+  <div class="scr" id="s-login">
+    <div class="hdr">
+      <div class="htitle">로그인</div>
+      <button class="lbtn" onclick="show('s-start')">← 뒤로</button>
+    </div>
+    <div class="cnt" style="padding:14px 18px">
+      <div class="flbl" style="margin-top:4px">계정 선택</div>
+      <div id="mem-list-login" style="margin-bottom:12px"></div>
+      <div id="pin-section" style="display:none">
+        <div style="font-size:12px;font-weight:600;color:#555;text-align:center;margin-bottom:8px" id="pin-who-lbl"></div>
+        <div class="pdots" id="pdots2"></div>
+        <div class="ppad" id="ppad2"></div>
+        <div style="font-size:11px;color:var(--red);text-align:center;margin-top:6px;min-height:14px" id="perr2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 가입 신청 -->
+  <div class="scr" id="s-signup">
+    <div class="hdr">
+      <div class="htitle">가입 신청</div>
+      <button class="lbtn" onclick="show('s-start')">← 뒤로</button>
+    </div>
+    <div class="cnt" style="padding:14px 18px">
+      <div class="nbox blue" style="margin-bottom:14px">가입 신청 후 관리자 승인이 완료되면 로그인할 수 있습니다.</div>
+      <div class="flbl">이름 (로그인 아이디로 사용)</div>
+      <input type="text" id="su-name" class="finp" placeholder="실명을 입력하세요">
+      <div class="flbl" style="margin-top:10px">등급 신청</div>
+      <select id="su-grade" class="fsel">
+        <option value="3">관리자급</option>
+        <option value="2">정규직 (매니저)</option>
+        <option value="4">예비관리자</option>
+        <option value="5">대체관리자</option>
+        <option value="6">센터장 (열람 전용)</option>
+        <option value="7">파트장 (열람 전용)</option>
+      </select>
+      <div class="flbl" style="margin-top:10px">PIN 4자리 설정</div>
+      <input type="password" id="su-pin" class="finp" placeholder="숫자 4자리" maxlength="4" inputmode="numeric">
+      <div class="flbl" style="margin-top:8px">PIN 확인</div>
+      <input type="password" id="su-pin2" class="finp" placeholder="PIN 다시 입력" maxlength="4" inputmode="numeric">
+      <button onclick="submitSignup()" class="full-btn primary" style="margin-top:16px">신청하기</button>
+      <div id="su-msg" style="font-size:11px;text-align:center;margin-top:8px;min-height:16px"></div>
+    </div>
+  </div>
+
+  <!-- ② 캘린더 -->
+  <div class="scr" id="s-cal">
+    <div class="hdr">
+      <div class="htitle" id="cal-hname"></div>
+      <div style="display:flex;gap:4px;align-items:center">
+        <button class="notif-btn" onclick="goNotif()">🔔<div class="nbadge" id="nb1"></div></button>
+        <button class="abtn" id="cal-add-btn" onclick="goAdd()">+ 등록</button>
+        <button class="lbtn" onclick="doLogout()">로그아웃</button>
+      </div>
+    </div>
+    <div class="cnt">
+      <div id="cal-view">
+      <div id="mypnl"></div>
+      <div class="filter-row">
+        <div><div style="font-size:12px;font-weight:600;color:#1a1a1a">다른 사람 일정 보기</div>
+        <div style="font-size:10px;color:var(--gray)">끄면 내 일정만 표시</div></div>
+        <div class="toggle on" id="others-toggle" onclick="toggleOthers()"><div class="tknob"></div></div>
+      </div>
+      <div class="lgnd">
+        <div class="lgnd-i"><div class="ldot" style="background:var(--red)"></div>연차</div>
+        <div class="lgnd-i"><div class="ldot" style="background:var(--purple)"></div>휴일근무</div>
+        <div class="lgnd-i"><div class="ldot" style="background:var(--amber)"></div>대체휴무</div>
+        <div class="lgnd-i"><div class="ldot" style="background:var(--green)"></div>센터일정</div>
+        <div class="lgnd-i"><div class="ldot" style="background:var(--teal)"></div>운영공지</div>
+        <div class="lgnd-i"><div class="ldot" style="background:var(--purple-d)"></div>내 메모</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <button class="cnav" onclick="chMon(-1)">◀</button>
+        <span class="cmth" id="cmth"></span>
+        <button class="cnav" onclick="chMon(1)">▶</button>
+      </div>
+      <div class="drow">
+        <div class="dcell" style="color:var(--red)">일</div>
+        <div class="dcell">월</div><div class="dcell">화</div><div class="dcell">수</div>
+        <div class="dcell">목</div><div class="dcell">금</div>
+        <div class="dcell" style="color:var(--blue)">토</div>
+      </div>
+      <div class="cgrid" id="cgrid"></div>
+      <div class="dpnl" id="dpnl"></div>
+      <!-- 캘린더 하단 개인 체크리스트 -->
+      <div id="cal-my-cl"></div>
+      </div><!-- /cal-view -->
+    </div>
+    <div class="bnav">
+      <div class="ni active" onclick="goCal()"><div class="niico">📅</div><div class="nilbl">캘린더</div></div>
+      <div class="ni" onclick="goSched()"><div class="niico">📊</div><div class="nilbl">스케쥴</div></div>
+      <div class="ni" onclick="goManual()"><div class="niico">📋</div><div class="nilbl">매뉴얼</div></div>
+      <div class="ni" onclick="goChecklist()"><div class="niico">✅</div><div class="nilbl">확인사항</div></div>
+      <div class="ni" onclick="goAdminSet()"><div class="niico">⚙️</div><div class="nilbl">설정</div></div>
+    </div>
+  </div>
+
+  <!-- 스케쥴표 화면 -->
+  <div class="scr" id="s-sched">
+    <div class="hdr">
+      <div class="htitle">스케쥴표</div>
+      <div style="display:flex;gap:4px;align-items:center">
+        <button class="notif-btn" onclick="goNotif()">🔔<div class="nbadge" id="nb-sch"></div></button>
+        <button class="lbtn" onclick="doLogout()">로그아웃</button>
+      </div>
+    </div>
+    <div class="cnt" id="sched-cnt"></div>
+    <div class="bnav">
+      <div class="ni" onclick="goCal()"><div class="niico">📅</div><div class="nilbl">캘린더</div></div>
+      <div class="ni active"><div class="niico">📊</div><div class="nilbl">스케쥴</div></div>
+      <div class="ni" onclick="goManual()"><div class="niico">📋</div><div class="nilbl">매뉴얼</div></div>
+      <div class="ni" onclick="goChecklist()"><div class="niico">✅</div><div class="nilbl">확인사항</div></div>
+      <div class="ni" onclick="goAdminSet()"><div class="niico">⚙️</div><div class="nilbl">설정</div></div>
+    </div>
+  </div>
+
+
+  <!-- ③ 알림 -->
+  <div class="scr" id="s-notif">
+    <div class="hdr"><div class="htitle">알림</div>
+      <div style="display:flex;gap:4px">
+        <button class="lbtn" onclick="markAllRead()">모두 읽음</button>
+        <button class="lbtn" onclick="doLogout()">로그아웃</button>
+      </div></div>
+    <div class="cnt" id="notif-cnt"></div>
+    <div class="bnav">
+      <div class="ni" onclick="goCal()"><div class="niico">📅</div><div class="nilbl">캘린더</div></div>
+      <div class="ni" onclick="goSched()"><div class="niico">📊</div><div class="nilbl">스케쥴</div></div>
+      <div class="ni" onclick="goManual()"><div class="niico">📋</div><div class="nilbl">매뉴얼</div></div>
+      <div class="ni" onclick="goChecklist()"><div class="niico">✅</div><div class="nilbl">확인사항</div></div>
+      <div class="ni" onclick="goAdminSet()"><div class="niico">⚙️</div><div class="nilbl">설정</div></div>
+    </div>
+  </div>
+
+  <!-- ④ 매뉴얼 -->
+  <div class="scr" id="s-manual">
+    <div class="hdr"><div class="htitle">매뉴얼</div>
+      <div style="display:flex;gap:4px;align-items:center">
+        <button class="notif-btn" onclick="goNotif()">🔔<div class="nbadge" id="nb2"></div></button>
+        <button class="abtn" id="man-add-btn" onclick="goAddManual()" style="display:none">+ 등록</button>
+        <button class="lbtn" onclick="doLogout()">로그아웃</button>
+      </div></div>
+    <div class="cnt" id="manual-cnt"></div>
+    <div class="bnav">
+      <div class="ni" onclick="goCal()"><div class="niico">📅</div><div class="nilbl">캘린더</div></div>
+      <div class="ni active"><div class="niico">📋</div><div class="nilbl">매뉴얼</div></div>
+      <div class="ni" onclick="goChecklist()"><div class="niico">✅</div><div class="nilbl">확인사항</div></div>
+      <div class="ni" onclick="goAdminSet()"><div class="niico">⚙️</div><div class="nilbl">설정</div></div>
+    </div>
+  </div>
+
+  <!-- ⑤ 공정 확인사항 -->
+  <div class="scr" id="s-checklist">
+    <div class="hdr"><div class="htitle">공정 확인사항</div>
+      <div style="display:flex;gap:4px;align-items:center">
+        <button class="notif-btn" onclick="goNotif()">🔔<div class="nbadge" id="nb3"></div></button>
+        <button class="abtn" id="cl-add-btn" onclick="goAddChecklist()" style="display:none">+ 등록</button>
+        <button class="lbtn" onclick="doLogout()">로그아웃</button>
+      </div></div>
+    <div class="cnt" id="checklist-cnt"></div>
+    <div class="bnav">
+      <div class="ni" onclick="goCal()"><div class="niico">📅</div><div class="nilbl">캘린더</div></div>
+      <div class="ni" onclick="goSched()"><div class="niico">📊</div><div class="nilbl">스케쥴</div></div>
+      <div class="ni" onclick="goManual()"><div class="niico">📋</div><div class="nilbl">매뉴얼</div></div>
+      <div class="ni active"><div class="niico">✅</div><div class="nilbl">확인사항</div></div>
+      <div class="ni" onclick="goAdminSet()"><div class="niico">⚙️</div><div class="nilbl">설정</div></div>
+    </div>
+  </div>
+
+  <!-- ⑥ 설정 -->
+  <div class="scr" id="s-admin">
+    <div class="hdr"><div class="htitle" id="admin-title">설정</div>
+      <div style="display:flex;gap:4px">
+        <button class="notif-btn" onclick="goNotif()">🔔<div class="nbadge" id="nb4"></div></button>
+        <button class="lbtn" onclick="doLogout()">로그아웃</button>
+      </div></div>
+    <div class="cnt" id="admin-cnt"></div>
+    <div class="bnav">
+      <div class="ni" onclick="goCal()"><div class="niico">📅</div><div class="nilbl">캘린더</div></div>
+      <div class="ni" onclick="goSched()"><div class="niico">📊</div><div class="nilbl">스케쥴</div></div>
+      <div class="ni" onclick="goManual()"><div class="niico">📋</div><div class="nilbl">매뉴얼</div></div>
+      <div class="ni" onclick="goChecklist()"><div class="niico">✅</div><div class="nilbl">확인사항</div></div>
+      <div class="ni active"><div class="niico">⚙️</div><div class="nilbl">설정</div></div>
+    </div>
+  </div>
+
+  <!-- ⑦ 일정 등록/수정 -->
+  <div class="scr" id="s-add">
+    <div class="hdr"><div class="htitle" id="add-title">일정 등록</div>
+      <div style="display:flex;gap:4px">
+        <button class="lbtn" onclick="goCal()">← 뒤로</button>
+        <button class="lbtn" onclick="doLogout()">로그아웃</button>
+      </div></div>
+    <div class="cnt" id="add-cnt"></div>
+  </div>
+
+  <!-- ⑧ 매뉴얼 등록 -->
+  <div class="scr" id="s-add-manual">
+    <div class="hdr"><div class="htitle">매뉴얼 문서 등록</div>
+      <div style="display:flex;gap:4px">
+        <button class="lbtn" onclick="goManual()">← 뒤로</button>
+        <button class="lbtn" onclick="doLogout()">로그아웃</button>
+      </div></div>
+    <div class="cnt" id="add-manual-cnt"></div>
+  </div>
+
+  <!-- ⑨ 확인사항 등록 -->
+  <div class="scr" id="s-add-checklist">
+    <div class="hdr"><div class="htitle">확인사항 등록</div>
+      <div style="display:flex;gap:4px">
+        <button class="lbtn" onclick="goChecklist()">← 뒤로</button>
+        <button class="lbtn" onclick="doLogout()">로그아웃</button>
+      </div></div>
+    <div class="cnt" id="add-checklist-cnt"></div>
+  </div>
+
+  <!-- 이벤트 모달 -->
+  <div class="modal-wrap" id="modal-wrap" onclick="closeModal(event)">
+    <div class="modal"><div class="modal-handle"></div><div id="modal-content"></div></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════ DATA ═══════════════════════════
+const NOW=new Date(2026,3,18);
+let cy=NOW.getFullYear(),cm=NOW.getMonth(),sd=NOW.getDate();
+let cu=null,selMem=null,pin='';
+let showOthers=true,activeModal=null;
+
+const GRADE_LABEL={1:'관리자',2:'정규직(매니저)',3:'관리자급',4:'예비관리자',5:'대체관리자',6:'센터장',7:'파트장'};
+const GRADE_CLASS={1:'g1',2:'g2',3:'g3',4:'g4',5:'g5',6:'g6',7:'g7'};
+const GROUP_PERMS={
+  1:{manual:true,checklist:true,altDetail:true,annualDetail:true,addEvent:true,adminSet:true},
+  2:{manual:true,checklist:true,altDetail:true,annualDetail:true,addEvent:true,adminSet:false},
+  3:{manual:true,checklist:true,altDetail:true,annualDetail:true,addEvent:true,adminSet:false},
+  4:{manual:true,checklist:false,altDetail:false,annualDetail:false,addEvent:false,adminSet:false},
+  5:{manual:false,checklist:false,altDetail:false,annualDetail:false,addEvent:false,adminSet:false},
+  6:{manual:true,checklist:true,altDetail:true,annualDetail:true,addEvent:true,adminSet:true},
+  7:{manual:true,checklist:true,altDetail:true,annualDetail:true,addEvent:true,adminSet:true},
+};
+
+let MEM=[
+  {name:'관리자',role:'센터 총괄',  ini:'관리',av:'av-r',p:'0000',grade:1,perms:{},pendingReqs:[],approved:true},
+  {name:'이지영',role:'출고 관리자',ini:'지영',av:'av-b',p:'1111',grade:3,perms:{},pendingReqs:[],approved:true},
+  {name:'이윤호',role:'입고 관리자',ini:'윤호',av:'av-g',p:'2222',grade:3,perms:{},pendingReqs:[],approved:true},
+  {name:'이미영',role:'반품 관리자',ini:'미영',av:'av-a',p:'3333',grade:3,perms:{},pendingReqs:[],approved:true},
+];
+
+let ANNUAL_INIT={'이지영':15,'이윤호':15,'이미영':15};
+
+let SCH=[
+  {id:1,who:'이지영',type:'work',   lbl:'휴일근무',s:[2026,2,8], e:[2026,2,8]},
+  {id:2,who:'이지영',type:'work',   lbl:'휴일근무',s:[2026,3,6], e:[2026,3,6]},
+  {id:3,who:'이지영',type:'alt-off',lbl:'대체휴무',s:[2026,3,13],e:[2026,3,13],fromId:1,auto:true},
+  {id:4,who:'이지영',type:'annual', lbl:'연차',    s:[2026,3,21],e:[2026,3,21]},
+  {id:5,who:'이윤호',type:'work',   lbl:'휴일근무',s:[2026,3,5], e:[2026,3,5]},
+  {id:6,who:'이윤호',type:'work',   lbl:'휴일근무',s:[2026,3,12],e:[2026,3,12]},
+  {id:7,who:'이윤호',type:'alt-off',lbl:'대체휴무',s:[2026,3,19],e:[2026,3,19],fromId:5,auto:true},
+  {id:8,who:'이미영',type:'annual', lbl:'연차',    s:[2026,3,17],e:[2026,3,18]},
+  {id:9,who:'이미영',type:'work',   lbl:'휴일근무',s:[2026,3,26],e:[2026,3,26]},
+  {id:10,who:'이미영',type:'alt-off',lbl:'대체휴무',s:[2026,4,2],e:[2026,4,2],fromId:9,auto:true},
+  {id:11,who:'센터',type:'center',lbl:'월간 안전교육',title:'월간 안전교육',
+   s:[2026,3,22],e:[2026,3,22],time:'오전 10:00~12:00',
+   desc:'전 직원 의무 참석. 미참석 시 별도 교육 이수.',checklistIds:[1],manualIds:['운영']},
+  {id:12,who:'센터',type:'center',lbl:'설비 정기점검',title:'설비 정기점검',
+   s:[2026,3,29],e:[2026,3,30],time:'종일 (09:00~18:00)',
+   desc:'외부 업체 방문. 설비 가동 중단 예정.',checklistIds:[2],manualIds:['설비']},
+  {id:13,who:'운영',type:'op',lbl:'향수 샘플 동봉 출고',title:'향수 샘플 동봉 출고',
+   s:[2026,3,27],e:[2026,4,30],time:'해당 기간 출고 전 건',
+   desc:'향수 1개당 샘플 1개 세트 출고. 해당 기간 모든 출고 건 적용.',
+   imgNote:'동봉 방법 사진 참고',checklistIds:[3],manualIds:['출고']},
+];
+let nextSchId=20;
+// ── 스케쥴표 데이터 ──
+// 파트별 정/부 구성
+const SCHEDULE_DEF = [
+  {part:'출고', slots:[
+    {role:'정', name:'이지영'},
+    {role:'부1', name:''},
+    {role:'부2', name:''},
+  ]},
+  {part:'입고', slots:[
+    {role:'정', name:'이윤호'},
+    {role:'부1', name:''},
+    {role:'부2', name:''},
+  ]},
+  {part:'반품', slots:[
+    {role:'정', name:'이미영'},
+    {role:'부1', name:''},
+    {role:'부2', name:''},
+  ]},
+];
+
+// 멤버별 고정 휴무 및 근무 타입 설정
+// dayOff: 고정 휴무 요일 배열 (0=일,1=월,...,6=토)
+// shift: 'day'(주간) | 'night'(야간) | 'mixed'(혼합)
+// fixedSchedule: {요일: 이름} 해당 슬롯에 배치될 사람
+let MEMBER_SCHEDULE = {};
+// 초기값: 이지영(출고정) - 주간, 토/일 휴무
+MEM.filter(m=>m.grade!==1&&m.approved!==false).forEach(m=>{
+  MEMBER_SCHEDULE[m.name]={shift:'day',dayOff:[0,6],note:''};
+});
+
+// 주간 스케쥴 오버라이드 저장 {YYYY-WW: {멤버명: {dow: 상태}}}
+// 상태: null(기본), 'annual', 'alt-off', 'off', 'substitute:이름'
+let WEEK_OVERRIDES = {};
+
+let schWeekOffset=0;
+let schShiftView='day'; // 'day' | 'night' | 'all'
+
+// 주의 월요일 날짜 계산
+function getWeekMon(offset){
+  const now=new Date(cy,cm,sd);
+  const day=now.getDay();
+  const diff=day===0?-6:1-day; // 월요일로
+  const mon=new Date(now);mon.setDate(now.getDate()+diff+offset*7);
+  return mon;
+}
+function fmtWeekLabel(offset){
+  const mon=getWeekMon(offset);
+  const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+  const p=d=>`${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+  return p(mon)+' ~ '+p(sun);
+}
+function getWeekDays(offset){
+  const mon=getWeekMon(offset);
+  return Array.from({length:7},(_,i)=>{
+    const d=new Date(mon);d.setDate(mon.getDate()+i);
+    return d;
+  });
+}
+
+
+// 개인 체크리스트 {name: [{id,title,date,linkedEventId,items:[{t,done}]}]}
+let MY_CL={
+  '이지영':[{id:'m1',title:'오늘 출고 전 확인',date:'2026-04-18',linkedEventId:null,
+    items:[{t:'피킹 리스트 출력',done:true},{t:'재고 수량 확인',done:false}]}],
+  '이윤호':[],'이미영':[],
+};
+let myClId=100;
+
+// 공정 확인사항
+let CHECKLISTS=[
+  {id:1,process:'운영',title:'안전교육 준비',linkedEventIds:[11],
+   items:[{t:'교육 장소 좌석 배치 확인',done:false},{t:'참석자 명단 출력',done:false},{t:'교육 자료 인쇄',done:false},{t:'참석 서명지 준비',done:false}]},
+  {id:2,process:'설비',title:'설비 점검 준비',linkedEventIds:[12],
+   items:[{t:'점검 대상 설비 목록 출력',done:false},{t:'외부 업체 방문 시간 확인',done:false},{t:'점검 중 대체 작업 동선 확보',done:false},{t:'안전 구역 표시 설치',done:false}]},
+  {id:3,process:'출고',title:'향수 샘플 동봉 출고',linkedEventIds:[13],
+   items:[{t:'샘플 재고 수량 확인',done:false},{t:'향수 1개+샘플 1개 세트 구성',done:false},{t:'동봉 후 포장 밀봉 점검',done:false},{t:'출고 지시서 샘플 동봉 표기',done:false}]},
+  {id:4,process:'출고',title:'출고 일반',linkedEventIds:[],
+   items:[{t:'출고 지시서 수령 및 품목 확인',done:false},{t:'피킹 리스트 출력 및 배포',done:false},{t:'재고 수량 사전 확인',done:false},{t:'출고 완료 후 수량 검수',done:false}]},
+  {id:5,process:'반품',title:'반품 처리',linkedEventIds:[],
+   items:[{t:'반품 사유 확인',done:false},{t:'상품 상태 검수 — 재포장 수량 기입',done:false},{t:'재판매 가능 여부 판정',done:false},{t:'불량 상품 사진 촬영 및 기록',done:false}]},
+];
+let nextClId=10;
+
+// 매뉴얼 데이터 (docs에 type: 'steps'|'text'|'caution' 추가)
+const MANUALS={
+  출고:{
+    cautions:[
+      {lv:'danger',text:'출고 전 바코드 스캔으로 품번 확인 — 오출고 즉시 팀장 보고'},
+      {lv:'warning',text:'파손·분실 우려 상품 에어캡 포장 + 충전재 필수'},
+      {lv:'warning',text:'향수·유리 제품 세로 방향 고정 후 상단 완충 처리'},
+      {lv:'ok',text:'출고 완료 후 출고 대기 구역 정리'},
+    ],
+    docs:[
+      {key:'picking',title:'피킹 및 수량 확인',needGrade:null,type:'steps',
+       steps:[
+         {num:1,text:'피킹 리스트 출력 후 해당 구역 이동',img:true},
+         {num:2,text:'바코드 스캔으로 품번·수량 대조 확인',img:true},
+         {num:3,text:'불일치 발생 시 시스템 재확인 후 팀장 보고'},
+       ]},
+      {key:'fragile-pack',title:'파손·분실 우려 상품 포장 주의사항',needGrade:null,type:'categories',
+       categories:[
+         {name:'화장품',subcats:[
+           {name:'단포',steps:[
+             {num:1,text:'개별 에어캡 1겹 포장 — 뚜껑 분리 방지 테이프 추가',img:true},
+             {num:2,text:'박스 하단 충전재 5cm 이상 깔기',img:true},
+             {num:3,text:'세워서 넣고 여백은 충전재로 채우기',img:false},
+             {num:4,text:'취급주의 스티커 부착',img:false}]},
+           {name:'합포',steps:[
+             {num:1,text:'각 제품 개별 에어캡 포장',img:true},
+             {num:2,text:'무거운 제품 하단 배치',img:false},
+             {num:3,text:'제품 간 충전재로 고정 — 흔들림 없도록',img:true},
+             {num:4,text:'박스 밀봉 후 취급주의 스티커',img:false}]}
+         ]},
+         {name:'향수',subcats:[
+           {name:'단포',steps:[
+             {num:1,text:'에어캡 2겹 이상 — 세로 방향으로 감기',img:true},
+             {num:2,text:'상단·하단 완충 처리 필수 (5cm+)',img:true},
+             {num:3,text:'박스 흔들림 없도록 충전재 밀봉',img:false},
+             {num:4,text:'취급주의 + 파손주의 스티커 이중 부착',img:false}]},
+           {name:'합포',steps:[
+             {num:1,text:'각 향수 에어캡 2겹 개별 포장',img:true},
+             {num:2,text:'칸막이 또는 충전재로 병 간격 확보',img:true},
+             {num:3,text:'병목 부분 추가 완충 처리',img:false},
+             {num:4,text:'박스 상단 충전재로 마무리',img:false}]}
+         ]},
+         {name:'브러쉬',subcats:[
+           {name:'단포',steps:[
+             {num:1,text:'브러쉬 헤드 에어캡으로 감싸기',img:true},
+             {num:2,text:'OPP 백에 삽입 후 봉합',img:false}]},
+           {name:'합포',steps:[
+             {num:1,text:'브러쉬 헤드끼리 닿지 않게 배치',img:true},
+             {num:2,text:'각 브러쉬 에어캡 후 합포',img:false}]}
+         ]},
+         {name:'고데기',subcats:[
+           {name:'단포',steps:[
+             {num:1,text:'전원 코드 본체에 묶어 고정',img:false},
+             {num:2,text:'에어캡으로 전체 감싸기',img:true},
+             {num:3,text:'박스 여백 충전재로 채우기',img:true}]},
+           {name:'합포',steps:[
+             {num:1,text:'각각 에어캡 포장 후 합포',img:true},
+             {num:2,text:'코드 엉킴 방지 — 분리 배치',img:false}]}
+         ]}
+       ]},
+      {key:'special-pack',title:'특수 상품 포장 주의사항',needGrade:3,type:'text',
+       desc:'향수류: 에어캡 2겹 이상 + 세로 고정. 고가 상품(10만원↑): 이중 박스 포장. 의류: 구겨짐 방지 행거 이동.'},
+      {key:'sample',title:'샘플 동봉 출고 방법',needGrade:null,type:'steps',
+       steps:[
+         {num:1,text:'운영공지 확인 — 해당 SKU 목록 출력',img:false},
+         {num:2,text:'향수 1개 + 샘플 1개 1:1 매칭',img:true},
+         {num:3,text:'동봉 후 테이프 밀봉',img:true},
+         {num:4,text:'출고 지시서에 "샘플 동봉" 체크 표기',img:false},
+       ]},
+    ]
+  },
+  반품:{
+    cautions:[
+      {lv:'danger',text:'세탁·착용 흔적 상품 불량 처리 — 재판매 구역 혼입 절대 금지'},
+      {lv:'warning',text:'고가 상품 반품 검수 시 팀장 입회 필수'},
+      {lv:'ok',text:'반품 처리 후 일 마감 시 현황 보고서 작성'},
+    ],
+    docs:[
+      {key:'repack',title:'재포장 수량 체크 및 기입 방법',needGrade:3,type:'steps',
+       steps:[
+         {num:1,text:'반품 상태 확인 (착용/세탁/택/포장)',img:false},
+         {num:2,text:'재포장 가능 수량 집계표 기입 (품번/수량/상태)',img:true},
+         {num:3,text:'팀장 확인 서명'},
+         {num:4,text:'WMS에 재포장 완료 입력'},
+       ]},
+      {key:'defect',title:'불량 판정 기준',needGrade:null,type:'text',
+       desc:'착용 흔적 / 세탁 흔적 / 택 훼손 / 포장 파손 — 4가지 중 1가지 이상 해당 시 불량 처리.'},
+    ]
+  },
+  입고:{
+    cautions:[
+      {lv:'danger',text:'수량 불일치 발생 시 입고 보류 후 협력사 확인'},
+      {lv:'warning',text:'박스 불량 상품 사진 촬영 후 별도 보관'},
+      {lv:'ok',text:'입고 후 당일 WMS 등록 완료'},
+    ],
+    docs:[
+      {key:'receive',title:'입고 검수 절차',needGrade:null,type:'steps',
+       steps:[
+         {num:1,text:'발주서와 입고 물량 수량·색상·사이즈 대조',img:false},
+         {num:2,text:'외포장 파손 여부 점검 — 이상 시 사진 촬영',img:true},
+         {num:3,text:'입고 스캔 → WMS 입력'},
+         {num:4,text:'위치 배치 및 라벨 부착',img:true},
+       ]},
+    ]
+  },
+  설비:{
+    cautions:[
+      {lv:'danger',text:'지게차 자격증 미소지자 절대 운행 금지'},
+      {lv:'warning',text:'설비 이상음 감지 시 즉시 가동 중단'},
+      {lv:'ok',text:'월간 설비 점검 일지 작성'},
+    ],
+    docs:[
+      {key:'daily-check',title:'일일 점검 항목',needGrade:null,type:'steps',
+       steps:[
+         {num:1,text:'컨베이어 벨트 소음·이탈 여부 확인'},
+         {num:2,text:'지게차·핸들리프트 충전 상태 확인'},
+         {num:3,text:'소화기·비상구 접근 경로 확보 여부'},
+       ]},
+    ]
+  },
+  운영:{
+    cautions:[
+      {lv:'danger',text:'산업안전보건교육 미이수 작업자 현장 배치 금지'},
+      {lv:'warning',text:'관리자 부재 시 대행자 지정 및 인수인계 문서 작성'},
+      {lv:'ok',text:'교육 이수 기록 3년 이상 보관'},
+    ],
+    docs:[
+      {key:'weekly',title:'주간 업무 계획 수립',needGrade:null,type:'text',
+       desc:'매주 월요일 주간 계획서 작성 → 팀장 확인 → 공유폴더 업로드.'},
+    ]
+  },
+  반출:{
+    cautions:[
+      {lv:'danger',text:'승인서 없는 반출 즉시 차단 — 관리자 동시 보고'},
+      {lv:'ok',text:'반출 기록 최소 1년 이상 보관'},
+    ],
+    docs:[
+      {key:'exit-proc',title:'반출 승인 절차',needGrade:null,type:'steps',
+       steps:[
+         {num:1,text:'반출 요청서 작성 및 관리자 승인 서명'},
+         {num:2,text:'차량 번호 및 반출 업체 확인'},
+         {num:3,text:'CCTV 확인 구역 통과'},
+         {num:4,text:'게이트 담당자 서명 수령'},
+       ]},
+    ]
+  },
+};
+
+// 알림
+let NOTIFS=[
+  {id:1,type:'system',title:'앱 업데이트 안내',body:'새로운 기능이 추가됐습니다.',time:'09:00',read:false,to:'all'},
+  {id:2,type:'event',title:'월간 안전교육 D-4',body:'4월 22일 오전 10시 안전교육이 예정되어 있습니다.',time:'08:30',read:false,to:'all'},
+];
+let nextNotifId=10;
+
+// ═══════════════════════════ UTILS ═══════════════════════════
+function inR(y,m,d,s,e){return new Date(y,m,d)>=new Date(s[0],s[1],s[2])&&new Date(y,m,d)<=new Date(e[0],e[1],e[2]);}
+function dayItems(y,m,d){return SCH.filter(x=>inR(y,m,d,x.s,x.e));}
+function toDate(a){return new Date(a[0],a[1],a[2]);}
+function fmtDate(a){return (a[1]+1)+'월 '+a[2]+'일';}
+function fmtRange(s,e){return s[2]===e[2]&&s[1]===e[1]?fmtDate(s):fmtDate(s)+' ~ '+fmtDate(e);}
+function hasPerm(p){
+  if(!cu)return false;if(cu.grade===1||cu.grade===6||cu.grade===7)return true;
+  const gp=GROUP_PERMS[cu.grade]||{};
+  const pp=cu.perms[p];
+  return pp===true?true:pp===false?false:!!gp[p];
+}
+function canSeeDoc(doc){
+  if(!cu||cu.grade===1||cu.grade===6||cu.grade===7)return true;
+  const ov=cu.perms['doc_'+doc.key];
+  if(ov===true)return true;if(ov===false)return false;
+  return !doc.needGrade||cu.grade<=doc.needGrade;
+}
+function annualStats(n){
+  const init=ANNUAL_INIT[n]||0;
+  const used=SCH.filter(x=>x.who===n&&x.type==='annual').reduce((a,x)=>a+Math.round((toDate(x.e)-toDate(x.s))/86400000)+1,0);
+  return{init,used,remaining:init-used};
+}
+function altStats(n){
+  const works=SCH.filter(x=>x.who===n&&x.type==='work').sort((a,b)=>toDate(a.s)-toDate(b.s));
+  const uses=SCH.filter(x=>x.who===n&&x.type==='alt-off').sort((a,b)=>toDate(a.s)-toDate(b.s));
+  return{earned:works.length,usedCount:uses.length,remaining:Math.max(0,works.length-uses.length),
+    detail:works.map((w,i)=>({workDate:w.s,usedBy:i<uses.length?uses[i]:null}))};
+}
+function myUnread(){return NOTIFS.filter(n=>!n.read&&(n.to==='all'||n.to===cu?.name)).length;}
+function updateBadge(){
+  const c=myUnread();
+  ['nb1','nb2','nb3','nb4','nb-sch'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.textContent=c>9?'9+':c;el.classList.toggle('on',c>0);}
+  });
+}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');}
+function filterItems(raw){
+  return raw.filter(x=>{
+    const mine=x.who===cu?.name;
+    const isCenter=x.who==='센터'||x.who==='운영'||x.type==='center'||x.type==='op';
+    if(x.type==='work')return cu?.grade===1||mine;
+    if(isCenter)return true;
+    if(!showOthers)return mine;
+    return true;
+  });
+}
+function pillLabel(x){
+  if(x.who==='센터'||x.who==='운영')return x.title||x.lbl;
+  return x.who+' '+x.lbl;
+}
+
+// ═══════════════════════════ LOGIN / SIGNUP ═══════════════════════════
+const AV_POOL=['av-b','av-g','av-a','av-p','av-t'];
+const LS_KEY='wh_last_user';
+const LS_HISTORY='wh_login_history'; // 로그인 이력 계정 목록
+let loginPin='';
+
+function loadLastUser(){try{return localStorage.getItem(LS_KEY)||null;}catch(e){return null;}}
+function saveLastUser(name){try{localStorage.setItem(LS_KEY,name);}catch(e){}}
+function clearLastUser(){try{localStorage.removeItem(LS_KEY);}catch(e){}}
+
+// 로그인 이력 관리
+function loadLoginHistory(){
+  try{return JSON.parse(localStorage.getItem(LS_HISTORY)||'[]');}catch(e){return [];}
+}
+function addLoginHistory(name){
+  try{
+    let h=loadLoginHistory();
+    h=h.filter(n=>n!==name);
+    h.unshift(name);
+    h=h.slice(0,5); // 최대 5개
+    localStorage.setItem(LS_HISTORY,JSON.stringify(h));
+  }catch(e){}
+}
+
+// 시작 화면에서: 저장된 계정 있으면 바로 PIN 화면, 없으면 이름 입력
+function goLoginScreen(){
+  selMem=null; loginPin='';
+  show('s-login');
+  const last=loadLastUser();
+  const mem=last?MEM.find(m=>m.name===last&&m.approved!==false):null;
+  if(mem){
+    // 저장된 계정으로 바로 PIN 입력
+    selMem=mem.name;
+    renderSavedLogin(mem);
+  } else {
+    // 이름 직접 입력
+    renderNameInput();
+  }
+}
+
+// [A] 저장된 계정 — PIN만 입력
+function renderSavedLogin(mem){
+  const el=document.getElementById('mem-list-login');if(!el)return;
+  el.innerHTML=`<button onclick="renderNameInput()" style="background:none;border:none;font-size:11px;color:var(--gray);cursor:pointer;display:block;margin:0 auto 8px;text-decoration:underline">다른 계정으로 로그인</button>`;
+  document.getElementById('pin-section').style.display='block';
+  document.getElementById('pin-who-lbl').innerHTML=
+    `<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px">
+      <div class="av ${mem.av}" style="width:40px;height:40px;font-size:14px">${mem.ini}</div>
+      <div style="text-align:left">
+        <div style="font-size:14px;font-weight:700;color:#1a1a1a">${mem.name}</div>
+        <div style="font-size:10px;color:var(--gray)">${mem.role}</div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#555;text-align:center;margin-bottom:2px">PIN 4자리를 입력하세요</div>`;
+  document.getElementById('perr2').textContent='';
+  renderLoginDots(); renderLoginPad();
+}
+
+// [B] 이름 입력 모드 (처음 or 계정 전환)
+function renderNameInput(){
+  selMem=null; loginPin='';
+  document.getElementById('pin-section').style.display='none';
+  const el=document.getElementById('mem-list-login');if(!el)return;
+  const history=loadLoginHistory().filter(n=>MEM.find(m=>m.name===n&&m.approved!==false));
+  let h=`
+    <div style="font-size:11px;color:var(--gray);margin-bottom:8px">이름을 입력하고 확인을 누르세요</div>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <input type="text" id="name-inp" class="finp" placeholder="이름 (예: 이지영)" style="flex:1" onkeydown="if(event.key==='Enter')confirmNameInput()">
+      <button onclick="confirmNameInput()" class="abtn" style="padding:9px 14px">확인</button>
+    </div>
+    <div id="name-err" style="font-size:11px;color:var(--red);min-height:14px;margin-bottom:4px"></div>`;
+  if(history.length){
+    h+=`<div style="font-size:10px;font-weight:700;color:var(--gray);letter-spacing:.4px;margin:10px 0 7px">이전 로그인 계정</div>`;
+    history.forEach(name=>{
+      const m=MEM.find(x=>x.name===name);if(!m)return;
+      h+=`<div class="mem-pick" onclick="quickPickMem('${name}')" style="margin-bottom:5px">
+        <div class="av ${m.av}" style="width:30px;height:30px;font-size:10px">${m.ini}</div>
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:700">${m.name}</div>
+          <div style="font-size:10px;color:var(--gray)">${m.role}</div>
+        </div>
+        <span class="gbadge ${GRADE_CLASS[m.grade]}" style="font-size:9px">${GRADE_LABEL[m.grade]}</span>
+      </div>`;
+    });
+  }
+  el.innerHTML=h;
+}
+
+function quickPickMem(name){
+  const mem=MEM.find(m=>m.name===name&&m.approved!==false);
+  if(!mem)return;
+  selMem=name; loginPin='';
+  document.getElementById('mem-list-login').innerHTML=
+    `<button onclick="renderNameInput()" style="background:none;border:none;font-size:11px;color:var(--gray);cursor:pointer;display:block;margin:0 auto 8px;text-decoration:underline">다른 계정으로 로그인</button>`;
+  document.getElementById('pin-section').style.display='block';
+  document.getElementById('pin-who-lbl').innerHTML=
+    `<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px">
+      <div class="av ${mem.av}" style="width:40px;height:40px;font-size:14px">${mem.ini}</div>
+      <div style="text-align:left">
+        <div style="font-size:14px;font-weight:700;color:#1a1a1a">${mem.name}</div>
+        <div style="font-size:10px;color:var(--gray)">${mem.role}</div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#555;text-align:center;margin-bottom:2px">PIN 4자리를 입력하세요</div>`;
+  document.getElementById('perr2').textContent='';
+  renderLoginDots(); renderLoginPad();
+}
+
+function confirmNameInput(){
+  const name=(document.getElementById('name-inp')?.value||'').trim();
+  const mem=MEM.find(m=>m.name===name&&m.approved!==false);
+  if(!mem){document.getElementById('name-err').textContent='등록된 이름이 없거나 승인 대기 중입니다';return;}
+  selMem=name;
+  document.getElementById('mem-list-login').innerHTML='';
+  document.getElementById('pin-section').style.display='block';
+  document.getElementById('pin-who-lbl').innerHTML=
+    `<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px">
+      <div class="av ${mem.av}" style="width:38px;height:38px;font-size:13px">${mem.ini}</div>
+      <div style="text-align:left">
+        <div style="font-size:14px;font-weight:700;color:#1a1a1a">${mem.name}</div>
+        <div style="font-size:10px;color:var(--gray)">${mem.role}</div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#555;text-align:center">PIN 4자리를 입력하세요</div>`;
+  document.getElementById('perr2').textContent='';
+  renderLoginDots(); renderLoginPad();
+}
+
+function renderLoginDots(){
+  document.getElementById('pdots2').innerHTML=
+    Array.from({length:4},(_,i)=>`<div class="pdot${i<loginPin.length?' f':''}"></div>`).join('');
+}
+
+function renderLoginPad(){
+  const pad=document.getElementById('ppad2'); pad.innerHTML='';
+  ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k=>{
+    const d=document.createElement('div');
+    if(!k){d.className='pkey emp';}
+    else if(k==='⌫'){d.className='pkey del';d.textContent='⌫';d.onclick=()=>{loginPin=loginPin.slice(0,-1);renderLoginDots();document.getElementById('perr2').textContent='';};}
+    else{d.className='pkey';d.textContent=k;d.onclick=()=>{if(loginPin.length>=4)return;loginPin+=k;renderLoginDots();if(loginPin.length===4)setTimeout(tryLoginPin,200);};}
+    pad.appendChild(d);
+  });
+}
+
+function tryLoginPin(){
+  const m=MEM.find(x=>x.name===selMem&&x.approved!==false);
+  if(m&&m.p===loginPin){
+    cu=m;
+    saveLastUser(m.name);
+    addLoginHistory(m.name); // 이력 저장
+    goCal();
+  } else {
+    loginPin='';renderLoginDots();document.getElementById('perr2').textContent='PIN이 틀렸습니다.';
+  }
+}
+
+function doLogout(){
+  cu=null;selMem=null;loginPin='';
+  // 로그아웃 시 저장 계정 유지 (다음 접속 시 바로 PIN 입력)
+  show('s-start');
+}
+
+function submitSignup(){
+  const name=(document.getElementById('su-name')?.value||'').trim();
+  const role='승인 대기'; // 역할은 관리자가 별도 지정
+  const grade=parseInt(document.getElementById('su-grade')?.value||'3');
+  const p1=document.getElementById('su-pin')?.value||'';
+  const p2=document.getElementById('su-pin2')?.value||'';
+  const msg=document.getElementById('su-msg');
+  if(!name){msg.style.color='var(--red)';msg.textContent='이름을 입력해주세요';return;}
+  if(MEM.find(m=>m.name===name)){msg.style.color='var(--red)';msg.textContent='이미 존재하는 이름입니다';return;}
+  if(!/^\d{4}$/.test(p1)){msg.style.color='var(--red)';msg.textContent='PIN은 숫자 4자리입니다';return;}
+  if(p1!==p2){msg.style.color='var(--red)';msg.textContent='PIN이 일치하지 않습니다';return;}
+  const av=AV_POOL[MEM.length%AV_POOL.length];
+  const admin=MEM.find(m=>m.grade===1);
+  if(!admin.pendingReqs)admin.pendingReqs=[];
+  admin.pendingReqs.push({type:'signup',from:name,role,grade,pin:p1,av,ini:name.slice(0,1),
+    time:new Date().getHours()+'시'+String(new Date().getMinutes()).padStart(2,'0')+'분'});
+  NOTIFS.push({id:nextNotifId++,type:'perm',title:'신규 가입 신청',
+    body:name+' ('+role+') 님이 가입을 신청했습니다.',
+    time:new Date().getHours()+'시',read:false,to:'관리자'});
+  updateBadge();
+  msg.style.color='var(--green-d)';msg.textContent='✓ 신청 완료! 관리자 승인 후 로그인 가능합니다.';
+}
+
+// 레거시 호환용
+function mkMGrid(){}
+
+
+// ──────────────────────────────────────
+// 스케쥴표 화면
+// ──────────────────────────────────────
+function goSched(){
+  show('s-sched');
+  updateBadge();
+  schWeekOffset=0;
+  renderScheduleView();
+}
+
+function getWeekKey(offset){
+  const mon=getWeekMon(offset);
+  return mon.getFullYear()+'W'+String(Math.ceil((((mon-new Date(mon.getFullYear(),0,1))/86400000)+new Date(mon.getFullYear(),0,1).getDay()+1)/7)).padStart(2,'0');
+}
+
+function getSchedStatus(memberName, date){
+  // 1순위: 실제 SCH에서 연차/대체휴무 확인
+  const ev=SCH.find(x=>x.who===memberName&&inR(date.getFullYear(),date.getMonth(),date.getDate(),x.s,x.e));
+  if(ev){
+    if(ev.type==='annual')return{type:'annual',label:'연차',color:'var(--red-l)',textColor:'var(--red)',sub:ev.substitute||''};
+    if(ev.type==='alt-off')return{type:'alt-off',label:'대체',color:'var(--amber-l)',textColor:'var(--amber-d)',sub:ev.substitute||''};
+    if(ev.type==='work')return{type:'work',label:'휴근',color:'var(--purple-l)',textColor:'var(--purple-d)',sub:''};
+  }
+  // 2순위: 고정 휴무일
+  const ms=MEMBER_SCHEDULE[memberName];
+  if(ms&&ms.dayOff&&ms.dayOff.includes(date.getDay()))
+    return{type:'dayoff',label:'휴무',color:'#f5f5f5',textColor:'#bbb',sub:''};
+  // 3순위: 정상 근무
+  return null; // 정상근무
+}
+
+function renderScheduleView(){
+  if(!document.getElementById('sched-cnt'))return;
+  const isAdmin=cu?.grade===1;
+  const days=getWeekDays(schWeekOffset);
+  const DAYS_KR=['월','화','수','목','금','토','일'];
+
+  // 주 선택 드롭다운
+  let weekOpts='';
+  for(let i=-4;i<=4;i++){
+    weekOpts+=`<option value="${i}"${schWeekOffset===i?' selected':''}>${fmtWeekLabel(i)}${i===0?' (이번 주)':i===-1?' (지난 주)':''}</option>`;
+  }
+
+  let h=`<div style="display:flex;gap:6px;margin-bottom:8px;align-items:center">
+    <select class="fsel" style="flex:1;font-size:11px" onchange="schWeekOffset=parseInt(this.value);renderScheduleView()">${weekOpts}</select>
+    ${isAdmin?'<button onclick="openSchSetupModal()" class="lbtn" style="font-size:10px;padding:5px 8px;flex-shrink:0">⚙️ 설정</button>':''}
+  </div>
+  <!-- 주/야간 탭 -->
+  <div class="tab-bar" style="margin-bottom:10px">
+    <button class="tab-btn${schShiftView==='all'?' on':''}" onclick="schShiftView='all';renderScheduleView()">전체</button>
+    <button class="tab-btn${schShiftView==='day'?' on':''}" onclick="schShiftView='day';renderScheduleView()">🌞 주간</button>
+    <button class="tab-btn${schShiftView==='night'?' on':''}" onclick="schShiftView='night';renderScheduleView()">🌙 야간</button>
+  </div>`;
+
+  // 표 헤더
+  h+=`<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px">
+  <table style="width:100%;border-collapse:collapse;font-size:10px">
+    <thead>
+      <tr>
+        <th style="padding:5px 6px;text-align:left;border:1px solid #e8e8e8;background:#f8f8f6;font-weight:700;color:#555;min-width:68px;position:sticky;left:0;z-index:1">파트/역할</th>`;
+
+  days.forEach((d,i)=>{
+    const isToday=d.toDateString()===NOW.toDateString();
+    const dow=d.getDay(); // 0=일
+    const col=dow===0?'var(--red)':dow===6?'var(--blue)':'#333';
+    h+=`<th style="padding:4px 2px;text-align:center;border:1px solid #e8e8e8;background:${isToday?'var(--blue-l)':'#f8f8f6'};min-width:38px">
+      <div style="font-weight:700;color:${col}">${DAYS_KR[i]}</div>
+      <div style="font-size:9px;color:var(--gray);font-weight:400">${d.getMonth()+1}/${d.getDate()}</div>
+    </th>`;
+  });
+  h+=`</tr></thead><tbody>`;
+
+  // 파트별 행
+  SCHEDULE_DEF.forEach((part,pi)=>{
+    // 파트 구분 행: 해당 파트에 표시할 슬롯이 있을 때만
+    const hasVisibleSlot=part.slots.some(slot=>{
+      if(!slot.name)return schShiftView==='all';
+      const ms=MEMBER_SCHEDULE[slot.name];
+      const sh=ms?.shift||'day';
+      return schShiftView==='all'||sh===schShiftView||sh==='mixed';
+    });
+    if(!hasVisibleSlot)return;
+    h+=`<tr>
+      <td colspan="8" style="padding:4px 8px;border:1px solid #e8e8e8;background:var(--blue-l);font-size:10px;font-weight:700;color:var(--blue-d)">
+        📦 ${part.part}
+      </td>
+    </tr>`;
+
+    // 슬롯(정/부) 행
+    part.slots.forEach((slot,si)=>{
+      const ms=slot.name?MEMBER_SCHEDULE[slot.name]:null;
+      const memberShift=ms?.shift||'day';
+      // 주/야간 탭 필터
+      if(schShiftView!=='all'&&slot.name&&memberShift!==schShiftView&&memberShift!=='mixed')return;
+      const shiftLabel=ms?(ms.shift==='day'?'주':ms.shift==='night'?'야':'혼'):'';
+      h+=`<tr>
+        <td style="padding:5px 6px;border:1px solid #e8e8e8;background:#fafaf8;position:sticky;left:0;z-index:1">
+          <div style="display:flex;align-items:center;gap:3px">
+            <span style="font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;background:${si===0?'var(--blue-l)':'var(--gray-l)'};color:${si===0?'var(--blue-d)':'var(--gray-d)'}">${slot.role}</span>
+            ${shiftLabel?`<span style="font-size:8px;color:var(--teal-d);background:var(--teal-l);padding:1px 4px;border-radius:6px">${shiftLabel}</span>`:''}
+          </div>
+          <div style="font-size:10px;font-weight:600;color:#1a1a1a;margin-top:2px">${slot.name||'—'}</div>
+        </td>`;
+
+      days.forEach(d=>{
+        const isToday=d.toDateString()===NOW.toDateString();
+        let cellBg=isToday?'rgba(26,110,245,.04)':'#fff';
+        let cellContent='';
+
+        if(!slot.name&&schShiftView!=='all'){
+          // 미지정 슬롯은 전체 탭에서만
+        } else if(slot.name){
+          const status=getSchedStatus(slot.name,d);
+          if(status){
+            cellBg=status.color;
+            cellContent=`<div style="font-size:9px;font-weight:700;color:${status.textColor};line-height:1.3">${status.label}</div>`;
+            if(status.sub)cellContent+='<div style="font-size:8px;color:var(--gray-d);line-height:1.3">('+status.sub.slice(0,4)+')</div>';
+          } else {
+            // 정상 근무 — 이름 표시
+            cellContent=`<div style="font-size:9px;color:#555;font-weight:500">${slot.name.slice(-2)}</div>`;
+          }
+        }
+
+        h+=`<td style="padding:3px 2px;text-align:center;border:1px solid #e8e8e8;background:${cellBg};cursor:${isAdmin&&slot.name?'pointer':'default'}"
+          ${isAdmin&&slot.name?`onclick="openDayCellEdit('${slot.name}','${d.getFullYear()}-${d.getMonth()}-${d.getDate()}')"`:''}
+          >${cellContent||'<div style="font-size:9px;color:#e0e0e0">·</div>'}</td>`;
+      });
+      h+=`</tr>`;
+    });
+  });
+
+  h+=`</tbody></table></div>`;
+
+  // 범례
+  h+=`<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;padding:8px;background:#f8f8f6;border-radius:8px">
+    <span style="font-size:9px;color:#555;font-weight:700">범례:</span>
+    <span style="font-size:9px;background:var(--red-l);color:var(--red);padding:1px 6px;border-radius:8px">연차</span>
+    <span style="font-size:9px;background:var(--amber-l);color:var(--amber-d);padding:1px 6px;border-radius:8px">대체</span>
+    <span style="font-size:9px;background:var(--purple-l);color:var(--purple-d);padding:1px 6px;border-radius:8px">휴근</span>
+    <span style="font-size:9px;background:#f5f5f5;color:#bbb;padding:1px 6px;border-radius:8px">휴무</span>
+    <span style="font-size:9px;color:var(--teal-d)">▶=대체자 | 주=주간 | 야=야간</span>
+  </div>`;
+
+  document.getElementById('sched-cnt').innerHTML=h;
+}
+
+// 셀 클릭 — 날짜별 직접 수정 (관리자용)
+function openDayCellEdit(memberName, dateStr){
+  const parts=dateStr.split('-').map(Number);
+  const d=new Date(parts[0],parts[1],parts[2]);
+  const dow=['일','월','화','수','목','금','토'][d.getDay()];
+  const ms=MEMBER_SCHEDULE[memberName]||{};
+  // 해당 날 SCH 확인
+  const ev=SCH.find(x=>x.who===memberName&&inR(parts[0],parts[1],parts[2],x.s,x.e));
+  const isOff=ms.dayOff&&ms.dayOff.includes(d.getDay());
+
+  let h=`<div style="font-size:14px;font-weight:700;margin-bottom:4px">${memberName}</div>
+  <div style="font-size:11px;color:var(--gray);margin-bottom:12px">${parts[0]}년 ${parts[1]+1}월 ${parts[2]}일 (${dow})</div>`;
+
+  if(ev){
+    h+=`<div class="nbox blue" style="margin-bottom:10px">등록된 일정: <b>${ev.type==='annual'?'연차':ev.type==='alt-off'?'대체휴무':ev.type==='work'?'휴일근무':'기타'}</b></div>`;
+    h+=`<button onclick="deleteSch(${ev.id});closeModal();renderScheduleView()" class="rbtn" style="width:100%;padding:10px;margin-bottom:8px">이 일정 삭제</button>`;
+  }
+  if(isOff){
+    h+=`<div class="nbox amber" style="margin-bottom:10px">고정 휴무일입니다.</div>`;
+  }
+
+  const others=MEM.filter(m=>m.name!==memberName&&m.approved!==false);
+  h+=`<div class="flbl">이 날 대체자 지정</div>
+  <select id="cell-sub" class="fsel">
+    <option value="">없음</option>
+    ${others.map(m=>`<option value="${m.name}">${m.name} (${m.role})</option>`).join('')}
+    <option value="기타">기타 입력</option>
+  </select>
+  <div id="cell-sub-inp" style="display:none;margin-top:6px">
+    <input type="text" id="cell-sub-text" class="finp" placeholder="대체자 이름 입력">
+  </div>
+  <button onclick="saveCellSub('${memberName}','${dateStr}')" class="full-btn primary" style="margin-top:10px">저장</button>`;
+
+  document.getElementById('modal-content').innerHTML=h;
+  document.getElementById('modal-wrap').classList.add('on');
+  document.getElementById('cell-sub').addEventListener('change',function(){
+    document.getElementById('cell-sub-inp').style.display=this.value==='기타'?'block':'none';
+  });
+}
+
+function saveCellSub(memberName,dateStr){
+  const subEl=document.getElementById('cell-sub');
+  const subVal=subEl?.value;
+  const subText=document.getElementById('cell-sub-text')?.value.trim();
+  const sub=subVal==='기타'?subText:subVal;
+  const parts=dateStr.split('-').map(Number);
+  // SCH에서 해당 날 이벤트 찾아서 substitute 업데이트
+  const ev=SCH.find(x=>x.who===memberName&&inR(parts[0],parts[1],parts[2],x.s,x.e));
+  if(ev){ev.substitute=sub;}
+  closeModal();renderScheduleView();
+}
+
+// 정/부 구성원 설정 모달 (관리자)
+function openSchSetupModal(){
+  let h=`<div style="font-size:14px;font-weight:700;margin-bottom:12px">스케쥴 구성원 설정</div>`;
+
+  // 파트별 정/부 지정
+  h+=`<div style="font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.4px;margin-bottom:8px">파트별 정/부 구성</div>`;
+  SCHEDULE_DEF.forEach((part,pi)=>{
+    h+=`<div class="panel" style="margin-bottom:8px;padding:10px">
+      <div style="font-size:11px;font-weight:700;color:var(--blue-d);margin-bottom:7px">📦 ${part.part}</div>`;
+    part.slots.forEach((slot,si)=>{
+      h+=`<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+        <span style="font-size:10px;font-weight:700;width:24px;color:${si===0?'var(--blue-d)':'var(--gray)'}">${slot.role}</span>
+        <select class="fsel" style="flex:1;padding:5px;font-size:11px" onchange="SCHEDULE_DEF[${pi}].slots[${si}].name=this.value;updateMemberScheduleInit()">
+          <option value="">미지정</option>
+          ${MEM.filter(m=>m.approved!==false&&m.grade!==1).map(m=>`<option value="${m.name}"${slot.name===m.name?' selected':''}>${m.name}</option>`).join('')}
+        </select>
+      </div>`;
+    });
+    h+=`</div>`;
+  });
+
+  // 멤버별 고정 휴무/근무 타입 설정
+  h+=`<div style="font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.4px;margin:12px 0 8px">멤버별 고정 휴무 · 근무 타입</div>`;
+  MEM.filter(m=>m.approved!==false&&m.grade!==1).forEach(m=>{
+    if(!MEMBER_SCHEDULE[m.name])MEMBER_SCHEDULE[m.name]={shift:'day',dayOff:[],note:''};
+    const ms=MEMBER_SCHEDULE[m.name];
+    const DAYS_KR=['일','월','화','수','목','금','토'];
+    h+=`<div class="panel" style="margin-bottom:8px;padding:10px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div class="av ${m.av}" style="width:26px;height:26px;font-size:9px">${m.ini}</div>
+        <div style="font-size:12px;font-weight:700">${m.name}</div>
+        <select onchange="MEMBER_SCHEDULE['${m.name}'].shift=this.value" class="fsel" style="width:auto;padding:4px 8px;font-size:10px;margin-left:auto">
+          <option value="day"${ms.shift==='day'?' selected':''}>주간</option>
+          <option value="night"${ms.shift==='night'?' selected':''}>야간</option>
+          <option value="mixed"${ms.shift==='mixed'?' selected':''}>혼합</option>
+        </select>
+      </div>
+      <div style="font-size:10px;color:var(--gray);margin-bottom:5px">고정 휴무 요일 선택</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        ${DAYS_KR.map((d,i)=>`<button onclick="toggleDayOff('${m.name}',${i})" style="padding:4px 8px;border-radius:8px;border:1.5px solid ${ms.dayOff&&ms.dayOff.includes(i)?'var(--red)':'#eee'};background:${ms.dayOff&&ms.dayOff.includes(i)?'var(--red-l)':'#fff'};color:${ms.dayOff&&ms.dayOff.includes(i)?'var(--red)':'#888'};font-size:10px;font-weight:600;cursor:pointer">${d}</button>`).join('')}
+      </div>
+    </div>`;
+  });
+
+  h+=`<button onclick="closeModal();renderScheduleView()" class="full-btn primary" style="margin-top:4px">저장 완료</button>`;
+  document.getElementById('modal-content').innerHTML=h;
+  document.getElementById('modal-wrap').classList.add('on');
+}
+
+function toggleDayOff(memberName, dow){
+  if(!MEMBER_SCHEDULE[memberName])MEMBER_SCHEDULE[memberName]={shift:'day',dayOff:[],note:''};
+  const ms=MEMBER_SCHEDULE[memberName];
+  if(!ms.dayOff)ms.dayOff=[];
+  const idx=ms.dayOff.indexOf(dow);
+  if(idx>-1)ms.dayOff.splice(idx,1);
+  else ms.dayOff.push(dow);
+  openSchSetupModal(); // 리렌더
+}
+
+function updateMemberScheduleInit(){
+  MEM.filter(m=>m.approved!==false&&m.grade!==1).forEach(m=>{
+    if(!MEMBER_SCHEDULE[m.name])MEMBER_SCHEDULE[m.name]={shift:'day',dayOff:[0,6],note:''};
+  });
+}
+
+
+// ═══════════════════════════ CALENDAR ═══════════════════════════
+function goCal(){
+  show('s-cal');
+  document.getElementById('cal-hname').textContent=(cu.grade===1||cu.grade===6||cu.grade===7)?(cu.name+' ('+GRADE_LABEL[cu.grade]+') 👑'):cu.name+' ('+cu.role+')';
+  document.getElementById('cal-add-btn').style.display=hasPerm('addEvent')?'':'none';
+  updateBadge();renderCal();
+}
+function chMon(d){cm+=d;if(cm<0){cm=11;cy--;}if(cm>11){cm=0;cy++;}renderCal();}
+function pickDay(d){sd=d;renderCal();}
+function toggleOthers(){showOthers=!showOthers;document.getElementById('others-toggle').classList.toggle('on',showOthers);renderCal();}
+
+function renderCal(){
+  const MN=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  document.getElementById('cmth').textContent=cy+'년 '+MN[cm];
+
+  // 상단 현황 패널
+  if(cu.grade===1){
+    let rows='';
+    MEM.filter(m=>m.grade!==1).forEach(m=>{
+      const an=annualStats(m.name),al=altStats(m.name);
+      rows+=`<div class="arow" onclick="openHistModal('${m.name}')">
+        <div class="av ${m.av}" style="width:26px;height:26px;font-size:9px">${m.ini}</div>
+        <div style="flex:1"><div style="font-size:12px;font-weight:700">${m.name}</div><div style="font-size:9px;color:var(--gray)">${m.role}</div></div>
+        <div style="text-align:right;font-size:11px">
+          <div style="color:var(--blue-d)">연차 잔여 <b>${an.remaining}</b>일</div>
+          <div style="color:var(--amber-d)">대체휴무 <b style="color:var(--amber)">${al.remaining}</b>일 →</div>
+        </div>
+      </div>`;
+    });
+    document.getElementById('mypnl').innerHTML=`<div class="panel"><div class="pnltitle">전체 현황 — 클릭 시 내역 (관리자 전용)</div>${rows}</div>`;
+  } else if(hasPerm('annualDetail')){
+    const an=annualStats(cu.name),al=altStats(cu.name);
+    document.getElementById('mypnl').innerHTML=`<div class="panel">
+      <div class="pnltitle">내 현황 (나에게만 표시)</div>
+      <div class="stats4">
+        <div class="sbox"><div class="snum" style="color:var(--blue)">${an.remaining}</div><div class="slbl">연차 잔여</div></div>
+        <div class="sbox" style="cursor:pointer" onclick="openHistModal('${cu.name}')">
+          <div class="snum" style="color:var(--amber)">${al.remaining}</div><div class="slbl">대체휴무 잔여 →</div></div>
+        <div class="sbox"><div class="snum" style="font-size:14px">${an.used}/${an.init}</div><div class="slbl">연차 사용/총</div></div>
+        <div class="sbox"><div class="snum" style="font-size:14px">${al.usedCount}/${al.earned}</div><div class="slbl">대체 사용/적립</div></div>
+      </div></div>`;
+  } else {document.getElementById('mypnl').innerHTML='';}
+
+  // 캘린더 그리드
+  const fd=new Date(cy,cm,1).getDay(),dim=new Date(cy,cm+1,0).getDate();
+  const grid=document.getElementById('cgrid');grid.innerHTML='';
+  for(let i=0;i<fd;i++){const e=document.createElement('div');e.className='cc emp';grid.appendChild(e);}
+  for(let d=1;d<=dim;d++){
+    const dow=(fd+d-1)%7;
+    const isT=cy===NOW.getFullYear()&&cm===NOW.getMonth()&&d===NOW.getDate();
+    const isSel=d===sd;
+    const visible=filterItems(dayItems(cy,cm,d));
+    // 개인 체크리스트 당일 건
+    const myList=(MY_CL[cu.name]||[]).filter(c=>{
+      if(!c.date)return false;
+      const p=c.date.split('-').map(Number);
+      return p[0]===cy&&p[1]-1===cm&&p[2]===d;
+    });
+    const dc=dow===0?' sun':dow===6?' sat':'';
+    const cell=document.createElement('div');
+    cell.className='cc'+(isT?' tod':'')+(isSel?' sel':'')+dc;
+    cell.onclick=()=>pickDay(d);
+    let inner=`<div class="dn">${d}</div>`;
+    visible.slice(0,2).forEach(x=>{
+      const pc=x.type==='annual'?'p-an':x.type==='work'?'p-wo':x.type==='alt-off'?'p-ao':x.type==='op'?'p-op':'p-ce';
+      inner+=`<div class="pill ${pc}">${pillLabel(x)}</div>`;
+    });
+    myList.slice(0,1).forEach(c=>{
+      inner+=`<div class="pill p-my">✏️ ${c.title.slice(0,6)}</div>`;
+    });
+    const more=visible.length-2+myList.length-1;
+    if(more>0)inner+=`<div class="mpill">+${more}</div>`;
+    cell.innerHTML=inner;grid.appendChild(cell);
+  }
+
+  // 날짜 상세
+  const vis=filterItems(dayItems(cy,cm,sd));
+  const MN2=MN;
+  let dh=`<div class="dphdr">${MN2[cm]} ${sd}일 상세</div>`;
+  if(!vis.length&&!(MY_CL[cu.name]||[]).some(c=>{const p=(c.date||'').split('-').map(Number);return p[0]===cy&&p[1]-1===cm&&p[2]===sd;})){
+    dh+=`<div class="empd">등록된 일정이 없습니다</div>`;
+  }
+  vis.forEach(x=>{
+    const isEv=x.type==='center'||x.type==='op';
+    const nl=x.who==='센터'||x.who==='운영'?(x.title||x.lbl):x.who+' — '+x.lbl;
+    let sub=x.time||'';
+    if(x.type==='alt-off'&&x.fromId&&(cu.grade===1||x.who===cu.name)){const schX=SCH.find(s=>s.id===x.fromId);if(schX)sub=fmtDate(schX.s)+' 휴일근무 적립분';}
+    if(x.substitute)sub=(sub?sub+' | ':'')+'대체: '+x.substitute;
+    if(x.substitute)sub=(sub?sub+' · ':'')+'대체: '+x.substitute;
+    const bc=x.type==='annual'?'bx-an':x.type==='work'?'bx-wo':x.type==='alt-off'?'bx-ao':x.type==='op'?'bx-op':'bx-ce';
+    const dc=x.type==='annual'?'db-an':x.type==='work'?'db-wo':x.type==='alt-off'?'db-ao':x.type==='op'?'db-op':'db-ce';
+    // 관리자면 수정/삭제 버튼
+    const isEditable=cu.grade===1&&(isEv||x.type==='annual'||x.type==='work'||x.type==='alt-off');
+    const isMyLeave=(x.who===cu.name)&&(x.type==='annual'||x.type==='alt-off');
+    dh+=`<div class="dpi" onclick="${isEv?'openEventModal('+x.id+')':''}">
+      <div class="dbar ${dc}"></div>
+      <div style="flex:1"><div class="dname">${nl}</div>${sub?'<div class="dsub">'+sub+'</div>':''}</div>
+      ${isEditable
+        ?`<div style="display:flex;gap:3px">
+            <button onclick="event.stopPropagation();goEditSch(${x.id})" class="lbtn" style="padding:2px 6px;font-size:10px">수정</button>
+            <button onclick="event.stopPropagation();deleteSch(${x.id})" class="rbtn" style="padding:2px 6px;font-size:10px">삭제</button>
+          </div>`
+        :isMyLeave
+          ?`<div style="display:flex;gap:3px">
+              <button onclick="event.stopPropagation();goEditMyLeave(${x.id})" class="lbtn" style="padding:2px 6px;font-size:10px">수정</button>
+              <button onclick="event.stopPropagation();deleteMyLeave(${x.id})" class="rbtn" style="padding:2px 6px;font-size:10px">삭제</button>
+            </div>`
+          :`<span class="dtag ${bc}">${isEv?'상세 →':x.lbl}</span>`}
+    </div>`;
+  });
+  document.getElementById('dpnl').innerHTML=dh;
+
+  // 캘린더 하단 개인 체크리스트
+  renderCalMyCl();
+}
+
+// ─── 캘린더 하단 개인 체크리스트 ───
+function renderCalMyCl(){
+  const selDate=`${cy}-${String(cm+1).padStart(2,'0')}-${String(sd).padStart(2,'0')}`;
+  const name=cu.name;
+  if(!MY_CL[name])MY_CL[name]=[];
+  const todayList=MY_CL[name].filter(c=>c.date===selDate);
+
+  let h=`<div class="inline-cl">
+    <div class="inline-cl-title">
+      <span>✏️ 내 체크리스트 — ${cm+1}월 ${sd}일</span>
+      <button onclick="addMyClForDate('${selDate}')" class="abtn" style="font-size:10px;padding:3px 8px">+ 추가</button>
+    </div>`;
+
+  if(!todayList.length){
+    h+=`<div style="font-size:11px;color:#bbb;text-align:center;padding:8px 0">이 날 체크리스트 없음</div>`;
+  } else {
+    todayList.forEach(cl=>{
+      const done=cl.items.filter(i=>i.done).length;
+      h+=`<div style="margin-bottom:8px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <div style="font-size:11px;font-weight:700;color:var(--purple-d)">${cl.title}</div>
+          <div style="display:flex;gap:4px;align-items:center">
+            <span style="font-size:10px;color:var(--teal)">${done}/${cl.items.length}</span>
+            <button onclick="deleteMyClById('${cl.id}')" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:12px;line-height:1">✕</button>
+          </div>
+        </div>`;
+      cl.items.forEach((item,idx)=>{
+        h+=`<div class="icl-row">
+          <div class="chk${item.done?' done':''}" onclick="toggleMyClItemById('${cl.id}',${idx})">
+            ${item.done?'<svg width="9" height="7" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="2" fill="none"/></svg>':''}
+          </div>
+          <div class="chk-lbl${item.done?' done':''}">${item.t}</div>
+        </div>`;
+      });
+      // 인라인 항목 추가
+      h+=`<div class="icl-add">
+        <input class="icl-inp" id="icl-inp-${cl.id}" placeholder="항목 추가..." onkeydown="if(event.key==='Enter')addMyClItemById('${cl.id}')">
+        <button onclick="addMyClItemById('${cl.id}')" class="abtn" style="font-size:10px;padding:4px 8px">추가</button>
+      </div>`;
+      h+=`</div>`;
+    });
+  }
+  h+=`</div>`;
+  document.getElementById('cal-my-cl').innerHTML=h;
+}
+
+function addMyClForDate(date){
+  const title=prompt('체크리스트 제목을 입력하세요:');
+  if(!title)return;
+  const name=cu.name;
+  if(!MY_CL[name])MY_CL[name]=[];
+  MY_CL[name].push({id:'m'+(myClId++),title,date,linkedEventId:null,items:[]});
+  renderCalMyCl();
+}
+function toggleMyClItemById(clId,idx){
+  const cl=(MY_CL[cu.name]||[]).find(c=>c.id===clId);
+  if(cl)cl.items[idx].done=!cl.items[idx].done;
+  renderCalMyCl();
+}
+function addMyClItemById(clId){
+  const inp=document.getElementById('icl-inp-'+clId);
+  const text=inp?.value.trim();if(!text)return;
+  const cl=(MY_CL[cu.name]||[]).find(c=>c.id===clId);
+  if(cl)cl.items.push({t:text,done:false});
+  renderCalMyCl();
+}
+function deleteMyClById(clId){
+  MY_CL[cu.name]=(MY_CL[cu.name]||[]).filter(c=>c.id!==clId);
+  renderCalMyCl();
+}
+
+// ─── 일정 수정/삭제 (관리자) ───
+function goEditSch(id){
+  const x=SCH.find(s=>s.id===id);if(!x)return;
+  show('s-add');
+  document.getElementById('add-title').textContent='일정 수정';
+  const isEv=x.type==='center'||x.type==='op';
+  const d1=x.s[0]+'-'+String(x.s[1]+1).padStart(2,'0')+'-'+String(x.s[2]).padStart(2,'0');
+  const d2=x.e[0]+'-'+String(x.e[1]+1).padStart(2,'0')+'-'+String(x.e[2]).padStart(2,'0');
+  document.getElementById('add-cnt').innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:10px;padding:2px">
+      <div class="nbox blue">일정 ID: ${x.id} | ${x.lbl}</div>
+      ${isEv?`<div><div class="flbl">일정 명칭</div><input type="text" id="e-title" class="finp" value="${x.title||x.lbl}"></div>`:''}
+      <div><div class="flbl">시작 날짜</div><input type="date" id="e-d1" class="finp" value="${d1}"></div>
+      ${isEv||x.type==='annual'?`<div><div class="flbl">종료 날짜</div><input type="date" id="e-d2" class="finp" value="${d2}"></div>`:''}
+      ${isEv?`<div><div class="flbl">시간</div><input type="text" id="e-time" class="finp" value="${x.time||''}"></div>
+      <div><div class="flbl">내용</div><textarea id="e-desc" class="ftarea" rows="3">${x.desc||''}</textarea></div>`:''}
+      <button onclick="saveEditSch(${x.id})" class="submit-btn">저장하기</button>
+      <div id="e-msg" style="font-size:11px;text-align:center;min-height:14px"></div>
+    </div>`;
+}
+function saveEditSch(id){
+  const x=SCH.find(s=>s.id===id);if(!x)return;
+  const d1=document.getElementById('e-d1')?.value;
+  const d2=document.getElementById('e-d2')?.value||d1;
+  const p1=d1.split('-').map(Number),p2=d2.split('-').map(Number);
+  x.s=[p1[0],p1[1]-1,p1[2]];x.e=[p2[0],p2[1]-1,p2[2]];
+  const tEl=document.getElementById('e-title');if(tEl){x.title=tEl.value;x.lbl=tEl.value;}
+  const timeEl=document.getElementById('e-time');if(timeEl)x.time=timeEl.value;
+  const descEl=document.getElementById('e-desc');if(descEl)x.desc=descEl.value;
+  document.getElementById('e-msg').style.color='var(--green-d)';
+  document.getElementById('e-msg').textContent='✓ 수정 완료!';
+  setTimeout(goCal,800);
+}
+function goEditMyLeave(id){
+  var x=SCH.find(function(s){return s.id===id;});
+  if(!x||x.who!==cu.name)return;
+  show('s-add');
+  document.getElementById('add-title').textContent='일정 수정';
+  var d1=x.s[0]+'-'+String(x.s[1]+1).padStart(2,'0')+'-'+String(x.s[2]).padStart(2,'0');
+  var d2=x.e[0]+'-'+String(x.e[1]+1).padStart(2,'0')+'-'+String(x.e[2]).padStart(2,'0');
+  var others=MEM.filter(function(m){return m.approved!==false&&m.name!==cu.name;});
+  var curSub=x.substitute||'';
+  var isOther=curSub&&!others.find(function(m){return m.name===curSub;});
+  var opts=others.map(function(m){
+    return '<option value="'+m.name+'"'+(curSub===m.name?' selected':'')+'>'+m.name+'</option>';
+  }).join('');
+  var endWrap=x.type==='annual'?('<div><div class="flbl">종료 날짜</div><input type="date" id="el-d2" class="finp" value="'+d2+'"></div>'):(''  );
+  document.getElementById('add-cnt').innerHTML=
+    '<div style="display:flex;flex-direction:column;gap:10px;padding:2px">'
+    +'<div class="nbox blue">'+(x.type==='annual'?'연차':'대체휴무')+' 수정</div>'
+    +'<div><div class="flbl">시작 날짜</div><input type="date" id="el-d1" class="finp" value="'+d1+'"></div>'
+    +endWrap
+    +'<div><div class="flbl">대체자 지정 (선택)</div>'
+    +'<select id="el-sub" class="fsel">'
+    +'<option value="">없음</option>'+opts
+    +'<option value="__other__"'+(isOther?' selected':'')+'>기타 (직접 입력)</option>'
+    +'</select>'
+    +'<input type="text" id="el-sub-txt" class="finp" style="display:'+(isOther?'block':'none')+';margin-top:6px" value="'+(isOther?curSub:'')+'">'
+    +'</div>'
+    +'<button onclick="saveMyLeaveEdit('+x.id+')" class="submit-btn">저장하기</button>'
+    +'<div id="el-msg" style="font-size:11px;text-align:center;min-height:14px"></div>'
+    +'</div>';
+  document.getElementById('el-sub').onchange=function(){
+    document.getElementById('el-sub-txt').style.display=this.value==='__other__'?'block':'none';
+  };
+}
+
+function saveMyLeaveEdit(id){
+  var x=SCH.find(function(s){return s.id===id;});if(!x)return;
+  var d1=document.getElementById('el-d1').value;
+  var d2El=document.getElementById('el-d2');
+  var d2=d2El?d2El.value:d1;
+  var p1=d1.split('-').map(Number),p2=d2.split('-').map(Number);
+  x.s=[p1[0],p1[1]-1,p1[2]];x.e=[p2[0],p2[1]-1,p2[2]];
+  var sv=document.getElementById('el-sub').value;
+  var st=document.getElementById('el-sub-txt').value.trim();
+  x.substitute=sv==='__other__'?st:sv;
+  var msg=document.getElementById('el-msg');
+  msg.style.color='var(--green-d)';msg.textContent='✓ 수정 완료!';
+  setTimeout(goCal,800);
+}
+
+function deleteMyLeave(id){
+  var x=SCH.find(function(s){return s.id===id;});
+  if(!x||x.who!==cu.name)return;
+  if(!confirm(x.lbl+' 일정을 삭제하시겠습니까?'))return;
+  SCH.splice(SCH.findIndex(function(s){return s.id===id;}),1);
+  renderCal();
+}
+
+function deleteSch(id){
+  if(!confirm('이 일정을 삭제하시겠습니까?'))return;
+  const idx=SCH.findIndex(x=>x.id===id);if(idx>-1)SCH.splice(idx,1);
+  renderCal();
+}
+
+// ═══════════════════════════ NOTIF ═══════════════════════════
+function goNotif(){show('s-notif');renderNotif();}
+function renderNotif(){
+  const mine=NOTIFS.filter(n=>n.to==='all'||n.to===cu.name).slice().reverse();
+  const isAdmin=cu.grade===1;
+  let h='';
+  if(isAdmin){
+    h+=`<div class="panel"><div class="pnltitle">단체 알림 발송</div>
+      <div class="flbl">대상</div>
+      <select id="nt-to" class="fsel"><option value="all">전체 직원</option>
+        ${MEM.filter(m=>m.grade!==1).map(m=>`<option value="${m.name}">${m.name}</option>`).join('')}
+      </select>
+      <div class="flbl" style="margin-top:8px">제목</div><input type="text" id="nt-title" class="finp" placeholder="알림 제목">
+      <div class="flbl" style="margin-top:8px">내용</div><textarea id="nt-body" class="ftarea" rows="2" placeholder="내용"></textarea>
+      <button onclick="sendNotif()" class="submit-btn" style="padding:10px;margin-top:8px">발송</button>
+      <div id="nt-msg" style="font-size:11px;text-align:center;margin-top:4px;min-height:14px"></div>
+    </div>`;
+    const admin=MEM.find(m=>m.grade===1);
+    const reqs=admin.pendingReqs||[];
+    const signupReqs=reqs.filter(r=>r.type==='signup');
+    const permReqs=reqs.filter(r=>r.type!=='signup');
+    if(signupReqs.length){
+      h+=`<div class="pnltitle" style="margin:4px 0 6px 2px">가입 승인 대기 (${signupReqs.length}건)</div>`;
+      signupReqs.forEach(r=>{
+        const ri=reqs.indexOf(r);
+        h+=`<div class="panel" style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <div class="av ${r.av}" style="width:28px;height:28px;font-size:11px">${r.ini||r.from[0]}</div>
+          <div style="flex:1">
+            <div style="font-size:12px;font-weight:700">${r.from}</div>
+            <div style="font-size:10px;color:var(--gray)">${r.role} · ${GRADE_LABEL[r.grade]} · ${r.time}</div>
+          </div>
+          <div style="display:flex;gap:3px">
+            <button class="gbtn" style="font-size:10px;padding:3px 7px" onclick="approveSignup(${ri})">승인</button>
+            <button class="rbtn" style="font-size:10px;padding:3px 7px" onclick="denyReq(${ri})">거절</button>
+          </div>
+        </div>`;
+      });
+    }
+    if(permReqs.length){
+      h+=`<div class="pnltitle" style="margin:4px 0 6px 2px">권한 요청 (${permReqs.length}건)</div>`;
+      permReqs.forEach((r,i)=>{
+        const ri=reqs.indexOf(r);
+        const mem=MEM.find(m=>m.name===r.from);
+        h+=`<div class="panel" style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">
+          <div class="av ${mem?.av||'av-g'}" style="width:26px;height:26px;font-size:9px">${mem?.ini||'?'}</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:700">${r.from} → ${r.docKey||r.item}</div>
+          <div style="font-size:10px;color:var(--gray)">${r.reason} · ${r.time}</div></div>
+          <div style="display:flex;gap:3px">
+            <button class="gbtn" style="font-size:10px;padding:3px 7px" onclick="approveReq(${ri})">승인</button>
+            <button class="rbtn" style="font-size:10px;padding:3px 7px" onclick="denyReq(${ri})">거절</button>
+          </div>
+        </div>`;
+      });
+    }
+  }
+  h+=`<div class="pnltitle" style="margin:4px 0 6px 2px">받은 알림</div>`;
+  if(!mine.length){h+=`<div class="empd">알림 없음</div>`;}
+  else{
+    h+=`<div class="panel" style="padding:0">`;
+    mine.forEach(n=>{
+      const col=n.type==='system'?'var(--blue)':n.type==='event'?'var(--green)':n.type==='warn'?'var(--red)':'var(--amber)';
+      h+=`<div class="notif-item${n.read?'':' unread'}" onclick="markRead(${n.id})">
+        <div class="ndot" style="background:${col}"></div>
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:600">${n.title}</div>
+          <div style="font-size:11px;color:var(--gray)">${n.body}</div>
+          <div style="font-size:10px;color:#bbb;margin-top:2px">${n.time}${n.read?' · 읽음':''}</div>
+        </div>
+      </div>`;
+    });
+    h+=`</div>`;
+  }
+  document.getElementById('notif-cnt').innerHTML=h;
+}
+function sendNotif(){
+  const to=document.getElementById('nt-to').value;
+  const title=document.getElementById('nt-title').value.trim();
+  const body=document.getElementById('nt-body').value.trim();
+  if(!title||!body){document.getElementById('nt-msg').textContent='제목과 내용을 입력해주세요';return;}
+  const now=new Date();
+  NOTIFS.push({id:nextNotifId++,type:'admin',title,body,time:now.getHours()+'시'+now.getMinutes()+'분',read:false,to});
+  document.getElementById('nt-msg').style.color='var(--green-d)';
+  document.getElementById('nt-msg').textContent='발송 완료!';
+  setTimeout(renderNotif,800);updateBadge();
+}
+function markRead(id){const n=NOTIFS.find(x=>x.id===id);if(n)n.read=true;renderNotif();updateBadge();}
+function markAllRead(){NOTIFS.forEach(n=>{if(n.to==='all'||n.to===cu?.name)n.read=true;});renderNotif();updateBadge();}
+
+function requestDocPerm(docKey,docTitle){
+  const reason=prompt('"'+docTitle+'"\n\n열람 권한이 없습니다. 사유를 입력하면 관리자에게 요청합니다:');
+  if(!reason)return;
+  const admin=MEM.find(m=>m.grade===1);
+  if(!admin.pendingReqs)admin.pendingReqs=[];
+  const now=new Date();
+  admin.pendingReqs.push({from:cu.name,docKey,item:'doc_'+docKey,reason,time:now.getHours()+'시'+now.getMinutes()+'분'});
+  NOTIFS.push({id:nextNotifId++,type:'perm',title:cu.name+' 님 문서 열람 요청',body:'"'+docTitle+'" 요청 | '+reason,time:now.getHours()+'시',read:false,to:'관리자'});
+  updateBadge();alert('관리자에게 요청이 전송됐습니다.');
+}
+function approveSignup(ri){
+  const admin=MEM.find(m=>m.grade===1);
+  if(!admin||!admin.pendingReqs||!admin.pendingReqs[ri])return;
+  const req=admin.pendingReqs[ri];
+  if(req.type!=='signup')return;
+  const role=prompt(req.from+' 님의 담당 역할을 입력하세요\n(예: 출고 파트장, 반품 담당)','');
+  if(role===null)return;
+  // 중복 이름 체크
+  if(MEM.find(m=>m.name===req.from)){
+    alert(req.from+' 이름이 이미 존재합니다. 알림에서 확인해주세요.');
+    admin.pendingReqs.splice(ri,1);
+    updateBadge();renderNotif();return;
+  }
+  const newMem={
+    name:req.from,
+    role:role.trim()||'담당',
+    ini:req.from.slice(0,1),
+    av:req.av||'av-b',
+    p:req.pin,
+    grade:parseInt(req.grade)||3,
+    perms:{},
+    pendingReqs:[],
+    approved:true
+  };
+  MEM.push(newMem);
+  if(!ANNUAL_INIT)ANNUAL_INIT={};
+  ANNUAL_INIT[req.from]=15;
+  if(!MY_CL)MY_CL={};
+  MY_CL[req.from]=[];
+  NOTIFS.push({
+    id:nextNotifId++,type:'system',
+    title:'가입이 승인됐습니다',
+    body:req.from+' 님, 이제 로그인할 수 있습니다.',
+    time:new Date().getHours()+'시'+String(new Date().getMinutes()).padStart(2,'0')+'분',
+    read:false,to:req.from
+  });
+  admin.pendingReqs.splice(ri,1);
+  updateBadge();
+  renderNotif();
+  alert(req.from+' 님 가입 승인 완료!');
+}
+function approveReq(i){
+  const admin=MEM.find(m=>m.grade===1),req=admin.pendingReqs[i];
+  const mem=MEM.find(m=>m.name===req.from);if(mem)mem.perms[req.item]=true;
+  NOTIFS.push({id:nextNotifId++,type:'system',title:'권한 승인',body:'"'+req.docKey+'" 열람이 승인됐습니다.',time:new Date().getHours()+'시',read:false,to:req.from});
+  admin.pendingReqs.splice(i,1);updateBadge();renderNotif();
+}
+function denyReq(i){
+  const admin=MEM.find(m=>m.grade===1),req=admin.pendingReqs[i];
+  NOTIFS.push({id:nextNotifId++,type:'warn',title:'권한 거절',body:'"'+req.docKey+'" 요청이 거절됐습니다.',time:new Date().getHours()+'시',read:false,to:req.from});
+  admin.pendingReqs.splice(i,1);updateBadge();renderNotif();
+}
+
+// ═══════════════════════════ EVENT MODAL ═══════════════════════════
+function openEventModal(id){
+  const ev=SCH.find(x=>x.id===id);if(!ev)return;
+  activeModal=id;
+  const linked=CHECKLISTS.filter(c=>ev.checklistIds?.includes(c.id));
+  let h=`<div class="modal-title">${ev.title||ev.lbl}</div>`;
+  h+=`<div class="modal-sub">${fmtRange(ev.s,ev.e)}${ev.time?' · '+ev.time:''}</div>`;
+  if(ev.desc)h+=`<div class="nbox${ev.type==='op'?' teal':' blue'}">${ev.desc}</div>`;
+  if(ev.imgNote)h+=`<div class="img-ph">📷 ${ev.imgNote}</div>`;
+  if(linked.length){
+    h+=`<div class="modal-sec">연계 확인사항</div>`;
+    linked.forEach(cl=>{
+      const done=cl.items.filter(i=>i.done).length;
+      h+=`<div style="background:#f8f8f6;border-radius:10px;padding:10px;margin-bottom:6px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <div style="font-size:12px;font-weight:700">${cl.title}</div>
+          <span style="font-size:11px;color:var(--blue)">${done}/${cl.items.length}</span>
+        </div>`;
+      cl.items.forEach((item,idx)=>{
+        h+=`<div class="chk-row2">
+          <div class="chk${item.done?' done':''}" onclick="toggleModalChk(${cl.id},${idx})">
+            ${item.done?'<svg width="9" height="7" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="2" fill="none"/></svg>':''}
+          </div>
+          <div class="chk-lbl${item.done?' done':''}">${item.t}</div>
+        </div>`;
+      });
+      h+=`</div>`;
+    });
+  }
+  if(ev.manualIds?.length){
+    h+=`<div class="modal-sec">연계 매뉴얼</div>`;
+    ev.manualIds.forEach(m=>{
+      h+=`<button onclick="closeModal();goManual('${m}')" style="width:100%;text-align:left;background:var(--green-l);border:none;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:600;color:var(--green-d);cursor:pointer;margin-bottom:4px">📋 ${m} 매뉴얼 바로가기 →</button>`;
+    });
+  }
+  if(cu.grade===1){
+    h+=`<div style="display:flex;gap:6px;margin-top:12px">
+      <button onclick="closeModal();goEditSch(${ev.id})" class="lbtn" style="flex:1;padding:8px;text-align:center">✏️ 수정</button>
+      <button onclick="closeModal();deleteSch(${ev.id})" class="rbtn" style="flex:1;padding:8px">🗑 삭제</button>
+    </div>`;
+  }
+  document.getElementById('modal-content').innerHTML=h;
+  document.getElementById('modal-wrap').classList.add('on');
+}
+function toggleModalChk(clId,idx){
+  const cl=CHECKLISTS.find(c=>c.id===clId);if(cl)cl.items[idx].done=!cl.items[idx].done;
+  if(activeModal)openEventModal(activeModal);
+}
+function closeModal(e){if(!e||e.target===document.getElementById('modal-wrap')){document.getElementById('modal-wrap').classList.remove('on');activeModal=null;}}
+
+function openHistModal(name){
+  const an=annualStats(name),al=altStats(name),mem=MEM.find(m=>m.name===name);
+  let h=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+    <div class="av ${mem.av}" style="width:32px;height:32px;font-size:11px">${mem.ini}</div>
+    <div><div style="font-size:14px;font-weight:700">${name}</div><div style="font-size:10px;color:var(--gray)">${mem.role}</div></div>
+  </div>`;
+  h+=`<div style="font-size:11px;font-weight:700;color:var(--gray);margin-bottom:6px">연차 현황</div>
+  <div class="stats4" style="margin-bottom:8px">
+    <div class="sbox"><div class="snum" style="color:var(--blue)">${an.remaining}</div><div class="slbl">잔여</div></div>
+    <div class="sbox"><div class="snum" style="color:var(--gray-d)">${an.used}</div><div class="slbl">사용</div></div>
+    <div class="sbox"><div class="snum" style="font-size:13px">${an.init}</div><div class="slbl">총 연차</div></div>
+    <div class="sbox"><div class="snum" style="font-size:13px">${an.init>0?Math.round(an.used/an.init*100):0}%</div><div class="slbl">소진율</div></div>
+  </div>`;
+  SCH.filter(x=>x.who===name&&x.type==='annual').sort((a,b)=>toDate(a.s)-toDate(b.s)).forEach(x=>{
+    const days=Math.round((toDate(x.e)-toDate(x.s))/86400000)+1;
+    h+=`<div class="hist-row"><div class="hico" style="background:var(--red-l)">🗓️</div>
+      <div style="flex:1"><div style="font-size:11px;color:var(--gray)">${fmtRange(x.s,x.e)}</div>
+      <div style="font-size:12px;font-weight:600">연차 ${days}일 사용</div></div>
+      <span style="font-size:10px;padding:2px 7px;border-radius:10px;background:var(--red-l);color:var(--red);font-weight:600">${days}일</span>
+    </div>`;
+  });
+  h+=`<div style="font-size:11px;font-weight:700;color:var(--gray);margin:12px 0 6px">대체휴무 이력 (FIFO)</div>
+  <div class="stats4" style="margin-bottom:8px">
+    <div class="sbox"><div class="snum" style="color:var(--amber)">${al.remaining}</div><div class="slbl">잔여</div></div>
+    <div class="sbox"><div class="snum">${al.usedCount}</div><div class="slbl">사용</div></div>
+    <div class="sbox"><div class="snum" style="font-size:13px">${al.earned}</div><div class="slbl">적립</div></div>
+    <div class="sbox"><div class="snum" style="font-size:13px">${al.earned>0?Math.round(al.usedCount/al.earned*100):0}%</div><div class="slbl">소진율</div></div>
+  </div>`;
+  if(!al.detail.length){h+=`<div class="empd">휴일근무 이력 없음</div>`;}
+  else al.detail.forEach((row,i)=>{
+    const used=row.usedBy!==null;
+    h+=`<div class="hist-row${used?' hused':''}">
+      <div class="hico" style="background:${used?'#f0f0ec':'var(--purple-l)'}">${used?'✅':'🟣'}</div>
+      <div style="flex:1">
+        <div style="font-size:11px;color:var(--gray)">${fmtDate(row.workDate)} 휴일근무 · ${i+1}번 적립</div>
+        <div style="font-size:12px;font-weight:600">${used?fmtDate(row.usedBy.s)+' 대체휴무로 소진':'미사용 (잔여)'}</div>
+      </div>
+      <span style="font-size:10px;padding:2px 7px;border-radius:10px;background:${used?'#eee':'var(--purple-l)'};color:${used?'#888':'var(--purple-d)'};font-weight:600">${used?'소진':'잔여'}</span>
+    </div>`;
+  });
+  document.getElementById('modal-content').innerHTML=h;
+  document.getElementById('modal-wrap').classList.add('on');
+}
+
+// ═══════════════════════════ MANUAL ═══════════════════════════
+let activeProc='출고',openCards={},manualSearch='';
+let activeDocKey=null,activeCatIdx=0,activeSubcatIdx=0;
+
+function goManual(proc){
+  if(proc)activeProc=proc;
+  show('s-manual');updateBadge();
+  document.getElementById('man-add-btn').style.display=cu?.grade===1?'':'none';
+  renderManual();
+}
+
+function renderManual(){
+  const procs=['출고','입고','반품','반출','설비','운영'];
+  let h=`<div class="search-bar">
+    <input class="search-inp" id="man-search" placeholder="🔍 매뉴얼 검색 (제목, 내용)" value="${manualSearch}"
+      oninput="manualSearch=this.value;renderManual()">
+    ${manualSearch?`<button onclick="manualSearch='';renderManual()" class="lbtn">✕</button>`:''}
+  </div>`;
+
+  if(manualSearch.trim()){
+    // 검색 모드
+    const q=manualSearch.trim().toLowerCase();
+    let results=[];
+    procs.forEach(proc=>{
+      const d=MANUALS[proc];if(!d)return;
+      d.cautions?.forEach(c=>{if(c.text.toLowerCase().includes(q))results.push({proc,type:'caution',title:'주의사항',text:c.text});});
+      d.docs?.forEach(doc=>{
+        const inTitle=doc.title.toLowerCase().includes(q);
+        const inDesc=(doc.desc||'').toLowerCase().includes(q);
+        const inSteps=(doc.steps||[]).some(s=>s.text.toLowerCase().includes(q));
+        const inCats=(doc.categories||[]).some(cat=>
+          cat.name.toLowerCase().includes(q)||
+          (cat.subcats||[]).some(sub=>sub.name.toLowerCase().includes(q)||
+            (sub.steps||[]).some(s=>s.text.toLowerCase().includes(q))));
+        if(inTitle||inDesc||inSteps||inCats)results.push({proc,type:'doc',title:doc.title,key:doc.key,text:doc.desc||(doc.steps||[]).map(s=>s.text).join(' ')});
+      });
+    });
+    h+=`<div class="search-result">"${manualSearch}" 검색 결과 ${results.length}건</div>`;
+    if(!results.length){h+=`<div class="empd">검색 결과가 없습니다</div>`;}
+    results.forEach(r=>{
+      const col=r.type==='caution'?'var(--red-l)':'var(--blue-l)';
+      const tcol=r.type==='caution'?'var(--red)':'var(--blue-d)';
+      h+=`<div class="mc" style="cursor:pointer" onclick="manualSearch='';activeProc='${r.proc}';openCards['${r.key||'caut'}']||(openCards['${r.key||'caut'}']=true);renderManual()">
+        <div class="mc-hdr">
+          <div class="mc-icon" style="background:${col}">${r.type==='caution'?'⚠️':'📌'}</div>
+          <div style="flex:1">
+            <div style="font-size:11px;color:var(--gray);margin-bottom:2px">${r.proc}</div>
+            <div style="font-size:13px;font-weight:700;color:#1a1a1a">${r.title}</div>
+            <div style="font-size:11px;color:${tcol};margin-top:3px">${r.text.slice(0,60)}…</div>
+          </div>
+        </div>
+      </div>`;
+    });
+    document.getElementById('manual-cnt').innerHTML=h;return;
+  }
+
+  h+=`<div class="ptabs">`;
+  procs.forEach(p=>h+=`<div class="ptab${activeProc===p?' on':''}" onclick="switchProc('${p}')">${p}</div>`);
+  h+=`</div>`;
+  const d=MANUALS[activeProc];
+  if(!d){document.getElementById('manual-cnt').innerHTML=h;return;}
+
+  // 주의사항 카드
+  h+=`<div class="mc"><div class="mc-hdr" onclick="toggleCard('caut')">
+    <div class="mc-icon" style="background:var(--red-l)">⚠️</div>
+    <div style="flex:1"><div style="font-size:13px;font-weight:700">주의사항</div>
+    <div style="font-size:10px;color:var(--gray)">${d.cautions?.length||0}건 필수 확인</div></div>
+    <div style="font-size:10px;color:var(--gray)">${d.cautions?.length||0}건 필수 확인</div></div>
+    <div style="display:flex;align-items:center;gap:5px">${cu&&cu.grade===1?`<button onclick="event.stopPropagation();goEditCautions('${activeProc}')" class="lbtn" style="font-size:9px;padding:2px 7px">✏️ 수정</button>`:''}<span style="font-size:12px;color:var(--gray)">${openCards['caut']?'▲':'▼'}</span></div>
+  <div class="mc-body${openCards['caut']?' open':''}">`;
+  d.cautions?.forEach(c=>{
+    const col=c.lv==='danger'?'var(--red)':c.lv==='warning'?'var(--amber)':'var(--green)';
+    h+=`<div class="caut-row"><div class="caut-dot" style="background:${col}"></div><div style="font-size:12px;line-height:1.5">${c.text}</div></div>`;
+  });
+  h+=`</div></div>`;
+
+  // 문서 카드 (카테고리 선택 + 단계형/텍스트형)
+  d.docs?.forEach((doc,i)=>{
+    const key='doc'+i;
+    const can=canSeeDoc(doc);
+    h+=`<div class="mc"><div class="mc-hdr" onclick="${can?'toggleDocCard(\''+key+'\')':''}">
+      <div class="mc-icon" style="background:${can?'var(--blue-l)':'var(--gray-l)'}">${can?'📌':'🔒'}</div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:700;color:${can?'#1a1a1a':'var(--gray)'}">${doc.title}</div>
+        ${doc.type==='categories'?'<div style="font-size:10px;color:var(--purple-d);margin-top:1px">📂 카테고리 '+doc.categories?.length+'종 분류</div>':doc.type==='steps'?'<div style="font-size:10px;color:var(--gray);margin-top:1px">단계별 절차 '+doc.steps?.length+'단계</div>':''}
+        ${!can?'<div style="font-size:10px;color:var(--amber-d)">'+(GRADE_LABEL[doc.needGrade]||'')+' 이상 열람 가능</div>':''}
+      </div>
+      ${can?(cu&&cu.grade===1?
+        '<div style="display:flex;gap:3px;align-items:center"><button onclick="event.stopPropagation();goEditManual(\''+activeProc+'\',\''+doc.key+'\','+i+')" class="lbtn" style="font-size:9px;padding:2px 6px">✏️ 수정</button><button onclick="event.stopPropagation();deleteManualDoc(\''+activeProc+'\','+i+')" class="rbtn" style="font-size:9px;padding:2px 6px">🗑</button><span style="font-size:12px;color:var(--gray)">'+(openCards[key]?'▲':'▼')+'</span></div>'
+        :'<span style="font-size:12px;color:var(--gray)">'+(openCards[key]?'▲':'▼')+'</span>'):
+        '<button onclick="event.stopPropagation();requestDocPerm(\''+doc.key+'\',\''+doc.title+'\')" class="abtn" style="font-size:10px;padding:4px 8px">권한 요청</button>'}
+    </div>
+    <div class="mc-body${openCards[key]?' open':''}">`;
+    if(doc.type==='categories'){
+      const cats=doc.categories||[];
+      const thisActive=activeDocKey===doc.key;
+      const ci=thisActive?activeCatIdx:0;
+      h+=`<div class="cattabs">${cats.map((cat,ix)=>'<div class="cattab'+(ci===ix?' on':'')+'" onclick="selCat(\''+doc.key+'\','+ix+')">'+cat.name+'</div>').join('')}</div>`;
+      const cat=cats[ci];
+      if(cat){
+        const subs=cat.subcats||[];
+        const si=(thisActive&&activeCatIdx===ci)?activeSubcatIdx:0;
+        h+=`<div class="cattabs">${subs.map((sub,ix)=>'<div class="cattab subcattab'+(si===ix?' on':'')+'" onclick="selSubcat(\''+doc.key+'\','+ci+','+ix+')">'+sub.name+'</div>').join('')}</div>`;
+        const sub=subs[si];
+        (sub?.steps||[]).forEach(s=>{
+          h+=`<div class="step-row">
+            <div class="step-num">${s.num}</div>
+            <div style="flex:1">
+              <div style="font-size:12px;color:#1a1a1a;line-height:1.5">${s.text}</div>
+              ${s.img?'<div class="step-img">📷 사진 첨부 영역</div>':''}
+            </div>
+          </div>`;
+        });
+      }
+    } else if(doc.type==='steps'){
+      doc.steps?.forEach(s=>{
+        h+=`<div class="step-row">
+          <div class="step-num">${s.num}</div>
+          <div style="flex:1">
+            <div style="font-size:12px;color:#1a1a1a;line-height:1.5">${s.text}</div>
+            ${s.img?'<div class="step-img">📷 사진 첨부 영역</div>':''}
+            ${s.video?'<div class="step-video">🎬 영상 재생 영역</div>':''}
+          </div>
+        </div>`;
+      });
+    } else {
+      h+=`<div style="font-size:12px;color:#333;line-height:1.7">${doc.desc||''}</div>`;
+    }
+    h+=`</div></div>`;
+  });
+
+  // 연계 확인사항
+  const linked=CHECKLISTS.filter(c=>c.process===activeProc);
+  if(linked.length){
+    h+=`<div class="pnltitle" style="margin:10px 0 6px 2px">연계 확인사항</div>`;
+    linked.forEach(cl=>{
+      const done=cl.items.filter(i=>i.done).length;
+      h+=`<div style="background:#fff;border-radius:10px;border:1px solid #eee;padding:9px 12px;margin-bottom:6px;display:flex;align-items:center;gap:8px;cursor:pointer" onclick="goChecklist(${cl.id})">
+        <div style="flex:1;font-size:12px;font-weight:600">${cl.title}</div>
+        <div style="font-size:11px;color:var(--blue)">${done}/${cl.items.length}</div>
+        <span style="font-size:11px;color:var(--blue)">→</span>
+      </div>`;
+    });
+  }
+  document.getElementById('manual-cnt').innerHTML=h;
+}
+// ─── 주의사항 수정 (관리자) ───
+let editCautProc=null;
+let editCauts=[];
+
+function goEditCautions(proc){
+  editCautProc=proc;
+  const d=MANUALS[proc];
+  editCauts=(d?.cautions||[]).map(c=>({...c}));
+  show('s-add-manual');
+  renderEditCautionsPage();
+}
+
+function renderEditCautionsPage(){
+  const proc=editCautProc;
+  let h=`<div style="display:flex;flex-direction:column;gap:10px;padding:2px">
+    <div class="nbox amber">⚠️ ${proc} 공정 주의사항 수정</div>
+    <div id="edit-caut-list"></div>
+    <button onclick="editCauts.push({lv:'warning',text:''});renderEditCautList()" class="lbtn" style="width:100%;padding:8px">+ 주의사항 추가</button>
+    <button onclick="saveEditCautions()" class="submit-btn">저장하기</button>
+    <div id="edit-caut-msg" style="font-size:11px;text-align:center;min-height:14px"></div>
+  </div>`;
+  document.getElementById('add-manual-cnt').innerHTML=h;
+  renderEditCautList();
+}
+
+function renderEditCautList(){
+  const el=document.getElementById('edit-caut-list');if(!el)return;
+  if(!editCauts.length){el.innerHTML='<div style="font-size:11px;color:#bbb;text-align:center;padding:10px">주의사항이 없습니다</div>';return;}
+  let h='';
+  editCauts.forEach((c,i)=>{
+    h+=`<div style="display:flex;gap:6px;margin-bottom:7px;align-items:flex-start">
+      <select onchange="editCauts[${i}].lv=this.value" class="fsel" style="width:82px;padding:6px;flex-shrink:0">
+        <option value="danger"${c.lv==='danger'?' selected':''}>🔴 위험</option>
+        <option value="warning"${c.lv==='warning'?' selected':''}>🟡 주의</option>
+        <option value="ok"${c.lv==='ok'?' selected':''}>🟢 일반</option>
+      </select>
+      <textarea oninput="editCauts[${i}].text=this.value" class="ftarea" rows="2" style="flex:1;font-size:11px;padding:6px 8px">${c.text}</textarea>
+      <button onclick="editCauts.splice(${i},1);renderEditCautList()" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:15px;margin-top:3px">✕</button>
+    </div>`;
+  });
+  el.innerHTML=h;
+}
+
+function saveEditCautions(){
+  const proc=editCautProc;
+  if(!MANUALS[proc])MANUALS[proc]={cautions:[],docs:[]};
+  MANUALS[proc].cautions=editCauts.filter(c=>c.text.trim());
+  const msg=document.getElementById('edit-caut-msg');
+  msg.style.color='var(--green-d)';msg.textContent='✓ 저장 완료!';
+  setTimeout(()=>{activeProc=proc;goManual();},800);
+}
+
+function switchProc(p){activeProc=p;openCards={};activeDocKey=null;activeCatIdx=0;activeSubcatIdx=0;renderManual();}
+
+// 매뉴얼 삭제
+function deleteManualDoc(proc, idx){
+  const d=MANUALS[proc];if(!d?.docs)return;
+  const doc=d.docs[idx];if(!doc)return;
+  if(!confirm('"'+doc.title+'" 문서를 삭제하시겠습니까?'))return;
+  d.docs.splice(idx,1);
+  openCards={};renderManual();
+}
+
+// 매뉴얼 수정 화면
+let editManualState={proc:null,idx:null};
+function goEditManual(proc, key, idx){
+  editManualState={proc,idx};
+  show('s-add-manual');
+  const doc=MANUALS[proc]?.docs[idx];if(!doc)return;
+  const procs=['출고','입고','반품','반출','설비','운영'];
+  let h=`<div style="display:flex;flex-direction:column;gap:10px;padding:2px">
+    <div class="nbox amber">📝 수정 모드 — ${doc.title}</div>
+    <div><div class="flbl">공정</div><select id="m-proc" class="fsel">${procs.map(p=>`<option value="${p}"${p===proc?' selected':''}>${p}</option>`).join('')}</select></div>
+    <div><div class="flbl">문서 제목</div><input type="text" id="m-title" class="finp" value="${doc.title}"></div>
+    <div><div class="flbl">문서 유형</div>
+      <select id="m-type" class="fsel" onchange="toggleManualType()">
+        <option value="categories"${doc.type==='categories'?' selected':''}>카테고리형</option>
+        <option value="steps"${doc.type==='steps'?' selected':''}>단계형</option>
+        <option value="text"${doc.type==='text'?' selected':''}>텍스트형</option>
+      </select></div>
+    <div><div class="flbl">열람 보안 등급</div>
+      <select id="m-grade" class="fsel">
+        <option value=""${!doc.needGrade?' selected':''}>전체 공개</option>
+        <option value="2"${doc.needGrade===2?' selected':''}>정규직(매니저) 이상</option>
+        <option value="3"${doc.needGrade===3?' selected':''}>관리자급 이상</option>
+        <option value="4"${doc.needGrade===4?' selected':''}>예비관리자 이상</option>
+      </select></div>
+    <div id="cats-section" style="${doc.type==='categories'?'':'display:none'}">
+      <div class="flbl">카테고리 목록</div>
+      <div id="cats-list"></div>
+      <button onclick="addManualCatItem()" class="lbtn" style="width:100%;padding:7px;margin-top:4px">+ 카테고리 추가</button>
+    </div>
+    <div id="steps-section" style="${doc.type==='steps'?'':'display:none'}">
+      <div class="flbl">단계 목록</div>
+      <div id="steps-list"></div>
+      <button onclick="addManualStep()" class="lbtn" style="width:100%;padding:8px;margin-top:4px">+ 단계 추가</button>
+    </div>
+    <div id="text-section" style="${doc.type==='text'?'':'display:none'}">
+      <div class="flbl">내용</div>
+      <textarea id="m-desc" class="ftarea" rows="5">${doc.desc||''}</textarea>
+    </div>
+    <button onclick="saveManualEdit()" class="submit-btn">수정 저장</button>
+    <div id="m-msg" style="font-size:11px;text-align:center;min-height:14px"></div>
+  </div>`;
+  document.getElementById('add-manual-cnt').innerHTML=h;
+  // 기존 데이터 로드
+  manualSteps=(doc.steps||[]).map(s=>({...s}));
+  manualCauts=[];
+  manualCatItems=(doc.categories||[]).map(cat=>({
+    name:cat.name,
+    subcats:(cat.subcats||[]).map(sub=>({name:sub.name,steps:(sub.steps||[]).map(s=>({...s}))}))
+  }));
+  renderManualCatItems();renderManualSteps();
+}
+
+function saveManualEdit(){
+  const {proc,idx}=editManualState;
+  if(proc===null||idx===null)return;
+  const doc=MANUALS[proc]?.docs[idx];if(!doc)return;
+  const newProc=document.getElementById('m-proc')?.value;
+  const title=document.getElementById('m-title')?.value.trim();
+  const type=document.getElementById('m-type')?.value;
+  const gradeVal=document.getElementById('m-grade')?.value;
+  const desc=document.getElementById('m-desc')?.value?.trim()||'';
+  if(!title){document.getElementById('m-msg').style.color='var(--red)';document.getElementById('m-msg').textContent='제목을 입력해주세요';return;}
+  // 공정이 바뀐 경우 이동
+  if(newProc!==proc){
+    MANUALS[proc].docs.splice(idx,1);
+    if(!MANUALS[newProc])MANUALS[newProc]={cautions:[],docs:[]};
+    if(!MANUALS[newProc].docs)MANUALS[newProc].docs=[];
+    MANUALS[newProc].docs.push({...doc,title,type,needGrade:gradeVal?parseInt(gradeVal):null,desc:type==='text'?desc:'',steps:type==='steps'?manualSteps.map((s,i)=>({num:i+1,...s})):[],categories:type==='categories'?manualCatItems.map(cat=>({name:cat.name,subcats:(cat.subcats||[]).map(sub=>({name:sub.name,steps:(sub.steps||[])}))})):[]});
+  } else {
+    doc.title=title;doc.type=type;doc.needGrade=gradeVal?parseInt(gradeVal):null;
+    doc.desc=type==='text'?desc:'';
+    doc.steps=type==='steps'?manualSteps.map((s,i)=>({num:i+1,...s})):[];
+    doc.categories=type==='categories'?manualCatItems.map(cat=>({name:cat.name,subcats:(cat.subcats||[]).map(sub=>({name:sub.name,steps:(sub.steps||[])}))})):[];
+  }
+  editManualState={proc:null,idx:null};
+  document.getElementById('m-msg').style.color='var(--green-d)';document.getElementById('m-msg').textContent='✓ 수정 완료!';
+  setTimeout(()=>{activeProc=newProc;goManual();},800);
+}
+function toggleDocCard(k){
+  openCards[k]=!openCards[k];
+  if(openCards[k]){activeDocKey=k;activeCatIdx=0;activeSubcatIdx=0;}
+  else{if(activeDocKey===k)activeDocKey=null;}
+  renderManual();
+}
+function selCat(key,ci){activeDocKey=key;activeCatIdx=ci;activeSubcatIdx=0;openCards[key]=true;renderManual();}
+function selSubcat(key,ci,si){activeDocKey=key;activeCatIdx=ci;activeSubcatIdx=si;openCards[key]=true;renderManual();}
+function toggleCard(k){openCards[k]=!openCards[k];renderManual();}
+
+// ─── 매뉴얼 등록 ───
+function goAddManual(){
+  show('s-add-manual');
+  const procs=['출고','입고','반품','반출','설비','운영'];
+  let h=`<div style="display:flex;flex-direction:column;gap:10px;padding:2px">
+    <div class="nbox blue">매뉴얼 문서를 등록합니다. 단계형 또는 텍스트형을 선택하세요.</div>
+    <div><div class="flbl">공정 선택</div><select id="m-proc" class="fsel">${procs.map(p=>`<option value="${p}">${p}</option>`).join('')}</select></div>
+    <div><div class="flbl">문서 제목</div><input type="text" id="m-title" class="finp" placeholder="예: 파손 상품 처리 절차"></div>
+    <div><div class="flbl">문서 유형</div>
+      <select id="m-type" class="fsel" onchange="toggleManualType()">
+        <option value="categories">카테고리형 (화장품/향수 등 분류)</option>
+        <option value="steps">단계형 (사진 첨부 가능)</option>
+        <option value="text">텍스트형</option>
+      </select></div>
+    <div><div class="flbl">열람 보안 등급</div>
+      <select id="m-grade" class="fsel">
+        <option value="">전체 공개</option>
+        <option value="2">정규직(매니저) 이상</option>
+        <option value="3">관리자급 이상</option>
+        <option value="4">예비관리자 이상</option>
+      </select></div>
+    <div id="cats-section">
+      <div class="flbl">카테고리 목록 <span style="font-weight:400;color:#aaa">(예: 화장품, 향수, 브러쉬)</span></div>
+      <div id="cats-list"></div>
+      <button onclick="addManualCatItem()" class="lbtn" style="width:100%;padding:7px;margin-top:4px">+ 카테고리 추가</button>
+    </div>
+    <div id="steps-section" style="display:none">
+      <div class="flbl">단계 목록</div>
+      <div id="steps-list"></div>
+      <button onclick="addManualStep()" class="lbtn" style="width:100%;padding:8px;margin-top:4px">+ 단계 추가</button>
+    </div>
+    <div id="text-section" style="display:none">
+      <div class="flbl">내용</div>
+      <textarea id="m-desc" class="ftarea" rows="5" placeholder="내용을 입력하세요"></textarea>
+    </div>
+    <div>
+      <div class="flbl">주의사항 추가 (선택)</div>
+      <div id="caut-list"></div>
+      <button onclick="addManualCaut()" class="lbtn" style="width:100%;padding:7px;margin-top:4px">+ 주의사항 추가</button>
+    </div>
+    <button onclick="saveManualDoc()" class="submit-btn">저장하기</button>
+    <div id="m-msg" style="font-size:11px;text-align:center;min-height:14px"></div>
+  </div>`;
+  document.getElementById('add-manual-cnt').innerHTML=h;
+  manualSteps=[];manualCauts=[];manualCatItems=[];
+  renderManualCatItems();renderManualSteps();renderManualCauts();
+}
+let manualSteps=[],manualCauts=[],manualCatItems=[];
+// manualCatItems: [{name, subcats:[{name, desc}]}]
+function addManualCatItem(){
+  manualCatItems.push({name:'',subcats:[{name:'단포',desc:''},{name:'합포',desc:''}]});
+  renderManualCatItems();
+}
+function renderManualCatItems(){
+  const el=document.getElementById('cats-list');if(!el)return;
+  if(!manualCatItems.length){el.innerHTML='<div style="font-size:11px;color:#bbb;text-align:center;padding:10px">카테고리를 추가하세요</div>';return;}
+  let h='';
+  manualCatItems.forEach((cat,ci)=>{
+    h+=`<div style="background:#f8f8f6;border-radius:10px;padding:10px;margin-bottom:8px;border:1px solid #ebe8e0">
+      <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center">
+        <div style="font-size:10px;font-weight:700;color:var(--purple-d);background:var(--purple-l);padding:2px 8px;border-radius:10px">카테고리 ${ci+1}</div>
+        <input type="text" value="${cat.name}" oninput="manualCatItems[${ci}].name=this.value" class="finp" style="flex:1;font-size:12px;padding:6px 8px" placeholder="카테고리명 (예: 화장품)">
+        <button onclick="manualCatItems.splice(${ci},1);renderManualCatItems()" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:15px">✕</button>
+      </div>
+      <div style="font-size:10px;color:var(--gray);margin-bottom:6px">하위 분류 및 단계별 절차:</div>`;
+    (cat.subcats||[]).forEach((sub,si)=>{
+      h+=`<div style="background:#fff;border-radius:8px;padding:8px;margin-bottom:6px;border:1px solid #eee">
+        <div style="display:flex;gap:5px;margin-bottom:6px;align-items:center">
+          <div style="font-size:10px;font-weight:700;color:var(--teal-d);background:var(--teal-l);padding:2px 8px;border-radius:10px">분류 ${si+1}</div>
+          <input type="text" value="${sub.name}" oninput="manualCatItems[${ci}].subcats[${si}].name=this.value" class="finp" style="flex:1;font-size:11px;padding:5px 8px" placeholder="분류명 (예: 단포)">
+          <button onclick="manualCatItems[${ci}].subcats.splice(${si},1);renderManualCatItems()" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:13px">✕</button>
+        </div>`;
+      (sub.steps||[]).forEach((step,sti)=>{
+        h+=`<div style="display:flex;gap:5px;margin-bottom:4px;align-items:flex-start;padding-left:4px">
+          <div class="step-num" style="width:18px;height:18px;font-size:10px;flex-shrink:0;margin-top:2px">${sti+1}</div>
+          <input type="text" value="${step.text}" oninput="manualCatItems[${ci}].subcats[${si}].steps[${sti}].text=this.value" class="finp" style="flex:1;font-size:11px;padding:5px 7px" placeholder="단계 설명">
+          <label style="display:flex;align-items:center;gap:3px;font-size:10px;color:var(--gray);white-space:nowrap;cursor:pointer;flex-shrink:0;margin-top:4px">
+            <input type="checkbox" ${step.img?'checked':''} onchange="manualCatItems[${ci}].subcats[${si}].steps[${sti}].img=this.checked">사진
+          </label>
+          <label style="display:flex;align-items:center;gap:3px;font-size:10px;color:var(--teal-d);white-space:nowrap;cursor:pointer;flex-shrink:0;margin-top:4px">
+            <input type="checkbox" ${step.video?'checked':''} onchange="manualCatItems[${ci}].subcats[${si}].steps[${sti}].video=this.checked">영상
+          </label>
+          <button onclick="manualCatItems[${ci}].subcats[${si}].steps.splice(${sti},1);renderManualCatItems()" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:13px;margin-top:2px">✕</button>
+        </div>`;
+      });
+      h+=`<button onclick="if(!manualCatItems[${ci}].subcats[${si}].steps)manualCatItems[${ci}].subcats[${si}].steps=[];manualCatItems[${ci}].subcats[${si}].steps.push({text:'',img:false,video:false});renderManualCatItems()" style="font-size:10px;color:var(--blue);background:none;border:1px dashed #c8d8ff;border-radius:6px;cursor:pointer;padding:4px 10px;width:100%;margin-top:3px">+ 단계 추가</button>
+      </div>`;
+    });
+    h+=`<button onclick="manualCatItems[${ci}].subcats.push({name:'',steps:[]});renderManualCatItems()" style="font-size:10px;color:var(--teal-d);background:none;border:1px dashed #b0e8e8;border-radius:6px;cursor:pointer;padding:4px 10px;width:100%;margin-top:4px">+ 분류 추가</button>
+    </div>`;
+  });
+  el.innerHTML=h;
+}
+function toggleManualType(){
+  const t=document.getElementById('m-type')?.value;
+  document.getElementById('cats-section').style.display=t==='categories'?'':'none';
+  document.getElementById('steps-section').style.display=t==='steps'?'':'none';
+  document.getElementById('text-section').style.display=t==='text'?'':'none';
+}
+function addManualStep(){manualSteps.push({text:'',img:false});renderManualSteps();}
+function renderManualSteps(){
+  const el=document.getElementById('steps-list');if(!el)return;
+  let h='';
+  manualSteps.forEach((s,i)=>{
+    h+=`<div style="background:#f8f8f6;border-radius:9px;padding:9px;margin-bottom:6px">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+        <div class="step-num">${i+1}</div>
+        <input type="text" value="${s.text}" oninput="manualSteps[${i}].text=this.value" class="finp" style="flex:1;font-size:12px;padding:6px 8px" placeholder="단계 설명">
+        <button onclick="manualSteps.splice(${i},1);renderManualSteps()" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:14px">✕</button>
+      </div>
+      <div style="display:flex;gap:12px">
+        <label style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--gray);cursor:pointer">
+          <input type="checkbox" ${s.img?'checked':''} onchange="manualSteps[${i}].img=this.checked"> 📷 사진 첨부
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--teal-d);cursor:pointer">
+          <input type="checkbox" ${s.video?'checked':''} onchange="manualSteps[${i}].video=this.checked"> 🎬 영상 첨부
+        </label>
+      </div>
+    </div>`;
+  });
+  el.innerHTML=h;
+}
+function addManualCaut(){manualCauts.push({lv:'warning',text:''});renderManualCauts();}
+function renderManualCauts(){
+  const el=document.getElementById('caut-list');if(!el)return;
+  let h='';
+  manualCauts.forEach((c,i)=>{
+    h+=`<div style="display:flex;gap:6px;margin-bottom:5px;align-items:center">
+      <select onchange="manualCauts[${i}].lv=this.value" class="fsel" style="width:85px;padding:5px">
+        <option value="danger"${c.lv==='danger'?' selected':''}>🔴 위험</option>
+        <option value="warning"${c.lv==='warning'?' selected':''}>🟡 주의</option>
+        <option value="ok"${c.lv==='ok'?' selected':''}>🟢 일반</option>
+      </select>
+      <input type="text" value="${c.text}" oninput="manualCauts[${i}].text=this.value" class="finp" style="flex:1;font-size:11px" placeholder="주의사항 내용">
+      <button onclick="manualCauts.splice(${i},1);renderManualCauts()" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:14px">✕</button>
+    </div>`;
+  });
+  el.innerHTML=h;
+}
+function saveManualDoc(){editManualState={proc:null,idx:null};
+  const proc=document.getElementById('m-proc')?.value;
+  const title=document.getElementById('m-title')?.value.trim();
+  const type=document.getElementById('m-type')?.value;
+  const gradeVal=document.getElementById('m-grade')?.value;
+  const desc=document.getElementById('m-desc')?.value.trim();
+  if(!title){document.getElementById('m-msg').style.color='var(--red)';document.getElementById('m-msg').textContent='제목을 입력해주세요';return;}
+  if(type==='steps'&&!manualSteps.length){document.getElementById('m-msg').style.color='var(--red)';document.getElementById('m-msg').textContent='단계를 1개 이상 추가해주세요';return;}
+  const key='custom_'+Date.now();
+  if(!MANUALS[proc])MANUALS[proc]={cautions:[],docs:[]};
+  if(!MANUALS[proc].docs)MANUALS[proc].docs=[];
+  const newDoc={key,title,needGrade:gradeVal?parseInt(gradeVal):null,type,
+    desc:type==='text'?desc:'',
+    steps:type==='steps'?manualSteps.map((s,i)=>({num:i+1,...s})):[],
+    categories:type==='categories'?manualCatItems.map(cat=>({
+      name:cat.name,
+      subcats:(cat.subcats||[]).map(sub=>({
+        name:sub.name,
+        steps:sub.desc?[{num:1,text:sub.desc,img:false}]:[]
+      }))
+    })):[]
+  };
+  MANUALS[proc].docs.push(newDoc);
+  manualCauts.filter(c=>c.text).forEach(c=>MANUALS[proc].cautions.push({lv:c.lv,text:c.text}));
+  manualSteps=[];manualCauts=[];
+  document.getElementById('m-msg').style.color='var(--green-d)';
+  document.getElementById('m-msg').textContent='✓ 등록 완료!';
+  setTimeout(()=>{activeProc=proc;goManual();},1000);
+}
+
+// ═══════════════════════════ CHECKLIST ═══════════════════════════
+let activeClProc='전체',openCls={},clViewMode='common';
+
+function goChecklist(focusId){
+  if(!hasPerm('checklist')){alert('접근 권한이 없습니다.');return;}
+  show('s-checklist');updateBadge();
+  document.getElementById('cl-add-btn').style.display=cu?.grade===1?'':'none';
+  renderChecklist(focusId?parseInt(focusId):null);
+}
+
+function renderChecklist(focusId){
+  const procs=['전체','출고','입고','반품','반출','설비','운영'];
+  let h=`<div class="tab-bar">
+    <button class="tab-btn${clViewMode==='common'?' on':''}" onclick="clViewMode='common';renderChecklist()">📋 공정 확인사항</button>
+    <button class="tab-btn${clViewMode==='my'?' on':''}" onclick="clViewMode='my';renderChecklist()">🔒 내 체크리스트</button>
+  </div>`;
+
+  if(clViewMode==='common'){
+    h+=`<div class="ptabs">`;
+    procs.forEach(p=>h+=`<div class="ptab${activeClProc===p?' on':''}" onclick="switchClProc('${p}')">${p}</div>`);
+    h+=`</div>`;
+    const list=activeClProc==='전체'?CHECKLISTS:CHECKLISTS.filter(c=>c.process===activeClProc);
+    const total=list.reduce((a,c)=>a+c.items.length,0);
+    const done=list.reduce((a,c)=>a+c.items.filter(i=>i.done).length,0);
+    const pct=total>0?Math.round(done/total*100):0;
+    h+=`<div class="panel">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <div style="font-size:12px;font-weight:700">${activeClProc==='전체'?'전체 진행률':activeClProc+' 진행률'}</div>
+        <div style="font-size:12px;color:var(--blue)">${done}/${total} (${pct}%)</div>
+      </div>
+      <div class="pbar"><div class="pfill" style="width:${pct}%"></div></div>
+    </div>`;
+    list.forEach(cl=>{
+      const d=cl.items.filter(i=>i.done).length,t=cl.items.length,cp=Math.round(d/t*100);
+      const isOpen=openCls[cl.id]||cl.id===focusId;
+      const hasLinked=cl.linkedEventIds?.length>0;
+      h+=`<div class="cl-card">
+        <div class="cl-hdr" onclick="toggleCl(${cl.id})">
+          <div style="width:28px;height:28px;border-radius:8px;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">📋</div>
+          <div style="flex:1">
+            <div style="font-size:12px;font-weight:700">${cl.title}${hasLinked?'<span class="lbadge" onclick="event.stopPropagation();openLinkedEvent('+cl.id+')">일정 연계</span>':''}</div>
+            <div style="font-size:10px;color:var(--gray);margin-top:2px">${cl.process} · ${d}/${t}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:12px;font-weight:700;color:${cp===100?'var(--green)':'var(--blue)'}">${cp}%</div>
+            <div style="font-size:10px;color:var(--gray)">${isOpen?'▲':'▼'}</div>
+          </div>
+        </div>
+        <div class="cl-body${isOpen?' open':''}">
+          <div class="pbar"><div class="pfill" style="width:${cp}%"></div></div>`;
+      cl.items.forEach((item,idx)=>{
+        h+=`<div class="cl-row">
+          <div class="chk${item.done?' done':''}" onclick="toggleClItem(${cl.id},${idx})">
+            ${item.done?'<svg width="9" height="7" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="2" fill="none"/></svg>':''}
+          </div>
+          <div style="font-size:12px;color:${item.done?'#bbb':'#1a1a1a'};${item.done?'text-decoration:line-through':''};flex:1">${item.t}</div>
+        </div>`;
+      });
+      h+=`</div></div>`;
+    });
+  } else {
+    // 내 체크리스트
+    const name=cu.name;if(!MY_CL[name])MY_CL[name]=[];
+    h+=`<div class="nbox blue" style="margin-bottom:10px">🔒 나에게만 표시됩니다. 캘린더에서 날짜별로 추가하거나 여기서 직접 추가할 수 있어요.</div>`;
+    h+=`<div class="panel"><div class="pnltitle">새 체크리스트 추가</div>
+      <input type="text" id="my-title" class="finp" placeholder="제목 (예: 오늘 출고 전 확인사항)" style="margin-bottom:6px">
+      <div id="my-new-items-list"></div>
+      <button onclick="addMyNewItem()" class="lbtn" style="width:100%;padding:7px;margin-top:4px;font-size:11px">+ 항목 추가</button>
+      <button onclick="saveMyChecklist()" class="submit-btn" style="padding:10px;margin-top:8px">저장하기</button>
+    </div>`;
+    if(!MY_CL[name].length){h+=`<div class="empd">개인 체크리스트 없음</div>`;}
+    else MY_CL[name].forEach(cl=>{
+      const d=cl.items.filter(i=>i.done).length,t=cl.items.length,cp=t>0?Math.round(d/t*100):0;
+      const isOpen=openCls['my_'+cl.id];
+      const linkedEv=cl.linkedEventId?SCH.find(x=>x.id===cl.linkedEventId):null;
+      h+=`<div class="cl-card">
+        <div class="cl-hdr" onclick="toggleMyCl('${cl.id}')">
+          <div style="width:28px;height:28px;border-radius:8px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">✏️</div>
+          <div style="flex:1">
+            <div style="font-size:12px;font-weight:700">${cl.title}</div>
+            <div style="font-size:10px;color:var(--gray);margin-top:2px">${cl.date}${linkedEv?(' · '+linkedEv.title):''} · ${d}/${t}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px">
+            <div style="text-align:right">
+              <div style="font-size:12px;font-weight:700;color:${cp===100?'var(--green)':'var(--teal)'}">${cp}%</div>
+              <div style="font-size:10px;color:var(--gray)">${isOpen?'▲':'▼'}</div>
+            </div>
+            <button onclick="event.stopPropagation();deleteMyClById2('${cl.id}')" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:14px;line-height:1">✕</button>
+          </div>
+        </div>
+        <div class="cl-body${isOpen?' open':''}">
+          <div class="pbar"><div class="pfill" style="width:${cp}%;background:var(--teal)"></div></div>`;
+      cl.items.forEach((item,idx)=>{
+        h+=`<div class="cl-row">
+          <div class="chk${item.done?' done':''}" onclick="toggleMyClItemById('${cl.id}',${idx})">
+            ${item.done?'<svg width="9" height="7" viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1" stroke="white" stroke-width="2" fill="none"/></svg>':''}
+          </div>
+          <div style="font-size:12px;color:${item.done?'#bbb':'#1a1a1a'};${item.done?'text-decoration:line-through':''};flex:1">${item.t}</div>
+          <button onclick="event.stopPropagation();deleteMyClItemInCl('${cl.id}',${idx})" style="background:none;border:none;color:#ddd;cursor:pointer;font-size:12px">✕</button>
+        </div>`;
+      });
+      h+=`<div class="icl-add">
+        <input class="icl-inp" id="cl-inp-${cl.id}" placeholder="항목 추가..." onkeydown="if(event.key==='Enter')addMyClItemById('${cl.id}')">
+        <button onclick="addMyClItemById('${cl.id}')" class="abtn" style="font-size:10px;padding:4px 8px">추가</button>
+      </div>
+      </div></div>`;
+    });
+  }
+  document.getElementById('checklist-cnt').innerHTML=h;
+  if(clViewMode==='my')myNewItemsList=[];
+}
+
+let myNewItemsList=[];
+function addMyNewItem(){
+  myNewItemsList.push('');
+  const el=document.getElementById('my-new-items-list');if(!el)return;
+  let h='';
+  myNewItemsList.forEach((item,i)=>{
+    h+=`<div style="display:flex;gap:6px;margin-bottom:4px;align-items:center">
+      <div style="width:15px;height:15px;border-radius:4px;border:1.5px solid #ddd;flex-shrink:0"></div>
+      <input type="text" value="${item}" oninput="myNewItemsList[${i}]=this.value" class="finp" style="flex:1;font-size:11px;padding:6px 8px" placeholder="항목">
+      <button onclick="myNewItemsList.splice(${i},1);addMyNewItem()" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:14px">✕</button>
+    </div>`;
+  });
+  el.innerHTML=h;
+}
+function saveMyChecklist(){
+  const titleEl=document.getElementById('my-title');
+  const title=titleEl?.value.trim();
+  const items=myNewItemsList.filter(t=>t.trim());
+  if(!title){alert('제목을 입력하세요');return;}
+  if(!items.length){alert('항목을 추가하세요');return;}
+  const name=cu.name;if(!MY_CL[name])MY_CL[name]=[];
+  const today=`${cy}-${String(cm+1).padStart(2,'0')}-${String(sd).padStart(2,'0')}`;
+  MY_CL[name].unshift({id:'m'+(myClId++),title,date:today,linkedEventId:null,items:items.map(t=>({t,done:false}))});
+  myNewItemsList=[];renderChecklist();
+}
+function switchClProc(p){activeClProc=p;renderChecklist();}
+function toggleCl(id){openCls[id]=!openCls[id];renderChecklist();}
+function toggleMyCl(id){openCls['my_'+id]=!openCls['my_'+id];renderChecklist();}
+function toggleClItem(clId,idx){const cl=CHECKLISTS.find(c=>c.id===clId);if(cl)cl.items[idx].done=!cl.items[idx].done;renderChecklist();}
+function toggleMyClItemById(clId,idx){
+  const cl=(MY_CL[cu.name]||[]).find(c=>c.id===clId);if(cl)cl.items[idx].done=!cl.items[idx].done;renderChecklist();
+}
+function deleteMyClItemInCl(clId,idx){
+  const cl=(MY_CL[cu.name]||[]).find(c=>c.id===clId);if(cl)cl.items.splice(idx,1);renderChecklist();
+}
+function deleteMyClById2(clId){MY_CL[cu.name]=(MY_CL[cu.name]||[]).filter(c=>c.id!==clId);renderChecklist();}
+function openLinkedEvent(clId){
+  const cl=CHECKLISTS.find(c=>c.id===clId);if(!cl?.linkedEventIds?.length)return;
+  goCal();const ev=SCH.find(x=>x.id===cl.linkedEventIds[0]);
+  if(ev){cy=ev.s[0];cm=ev.s[1];sd=ev.s[2];renderCal();setTimeout(()=>openEventModal(ev.id),200);}
+}
+
+// 확인사항 등록
+function goAddChecklist(){
+  show('s-add-checklist');
+  const procs=['출고','입고','반품','반출','설비','운영'];
+  let h=`<div style="display:flex;flex-direction:column;gap:10px;padding:2px">
+    <div class="nbox blue">새 공정 확인사항을 등록합니다.</div>
+    <div><div class="flbl">공정 선택</div><select id="cl-proc" class="fsel">${procs.map(p=>`<option value="${p}">${p}</option>`).join('')}</select></div>
+    <div><div class="flbl">제목</div><input type="text" id="cl-title-inp" class="finp" placeholder="예: 특별 출고 점검 항목"></div>
+    <div><div class="flbl">연계 일정 (선택)</div>
+      <select id="cl-event" class="fsel"><option value="">없음</option>
+        ${SCH.filter(x=>x.type==='center'||x.type==='op').map(x=>`<option value="${x.id}">${x.title||x.lbl} (${fmtDate(x.s)})</option>`).join('')}
+      </select></div>
+    <div><div class="flbl">체크 항목</div>
+      <div id="cl-items-list2"></div>
+      <button onclick="addClItem2()" class="lbtn" style="width:100%;padding:7px;margin-top:4px">+ 항목 추가</button>
+    </div>
+    <button onclick="saveChecklist2()" class="submit-btn">저장하기</button>
+    <div id="cl-msg2" style="font-size:11px;text-align:center;min-height:14px"></div>
+  </div>`;
+  document.getElementById('add-checklist-cnt').innerHTML=h;
+  clNewItems2=[];renderClItems2();
+}
+let clNewItems2=[];
+function addClItem2(){clNewItems2.push('');renderClItems2();}
+function renderClItems2(){
+  const el=document.getElementById('cl-items-list2');if(!el)return;
+  if(!clNewItems2.length){el.innerHTML='<div style="font-size:11px;color:#bbb;text-align:center;padding:8px">항목을 추가해주세요</div>';return;}
+  let h='';
+  clNewItems2.forEach((item,i)=>{
+    h+=`<div style="display:flex;gap:6px;margin-bottom:5px;align-items:center">
+      <div style="width:15px;height:15px;border-radius:4px;border:1.5px solid #ddd;flex-shrink:0"></div>
+      <input type="text" value="${item}" oninput="clNewItems2[${i}]=this.value" class="finp" style="flex:1;font-size:11px;padding:6px 8px" placeholder="항목 내용">
+      <button onclick="clNewItems2.splice(${i},1);renderClItems2()" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:14px">✕</button>
+    </div>`;
+  });
+  el.innerHTML=h;
+}
+function saveChecklist2(){
+  const proc=document.getElementById('cl-proc')?.value;
+  const title=document.getElementById('cl-title-inp')?.value.trim();
+  const evId=document.getElementById('cl-event')?.value;
+  const items=clNewItems2.filter(t=>t.trim());
+  if(!title){document.getElementById('cl-msg2').style.color='var(--red)';document.getElementById('cl-msg2').textContent='제목을 입력하세요';return;}
+  if(!items.length){document.getElementById('cl-msg2').style.color='var(--red)';document.getElementById('cl-msg2').textContent='항목을 추가하세요';return;}
+  CHECKLISTS.push({id:nextClId++,process:proc,title,linkedEventIds:evId?[parseInt(evId)]:[],items:items.map(t=>({t,done:false}))});
+  clNewItems2=[];
+  document.getElementById('cl-msg2').style.color='var(--green-d)';
+  document.getElementById('cl-msg2').textContent='✓ 등록 완료!';
+  setTimeout(()=>{activeClProc=proc;goChecklist();},1000);
+}
+
+// ═══════════════════════════ ADMIN ═══════════════════════════
+let adminTab='annual';
+
+function goAdminSet(){
+  show('s-admin');updateBadge();
+  document.getElementById('admin-title').textContent=(cu?.grade===1||cu?.grade===6||cu?.grade===7)?'관리자 설정 (열람)':'개인 설정';
+  renderAdminSet();
+}
+function renderAdminSet(){
+  const isAdmin=cu?.grade===1; // 수정권한은 1등급만
+  if(isAdmin){
+    const tabs=['annual','perms','security','members'];
+    const tabLabels=['연차설정','권한설정','보안등급','멤버'];
+    let h=`<div class="tab-bar">`;
+    tabs.forEach((t,i)=>h+=`<button class="tab-btn${adminTab===t?' on':''}" onclick="switchAdminTab('${t}')">${tabLabels[i]}</button>`);
+    h+=`</div>`;
+
+    if(adminTab==='security'&&cu?.grade!==1){h+=`<div class='nbox amber'>보안등급 설정은 관리자(1등급)만 변경 가능합니다.</div>`;}
+    else if(adminTab==='annual'){
+      h+=`<div class="nbox blue" style="margin-bottom:8px">각 직원의 연간 총 연차 일수를 설정하세요.</div>`;
+      MEM.filter(m=>m.grade!==1).forEach(m=>{
+        const an=annualStats(m.name);
+        h+=`<div class="panel" style="margin-bottom:6px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <div class="av ${m.av}" style="width:26px;height:26px;font-size:9px">${m.ini}</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:700">${m.name}</div><div style="font-size:9px;color:var(--gray)">${m.role}</div></div>
+          <div style="font-size:10px;color:var(--blue)">사용 ${an.used}일</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="flbl" style="margin:0">총 연차</div>
+          <input type="number" id="an-${m.name}" value="${ANNUAL_INIT[m.name]||15}" min="0" max="30" class="finp" style="width:65px;text-align:center;font-size:15px;font-weight:700">
+          <span style="font-size:12px;color:var(--gray)">일</span>
+          <button onclick="saveAnnual('${m.name}')" class="abtn" style="margin-left:auto">저장</button>
+        </div>
+        <div id="amsg-${m.name}" style="font-size:10px;color:var(--green-d);margin-top:4px;min-height:12px"></div>
+        </div>`;
+      });
+    }
+    else if(adminTab==='perms'){
+      const permKeys=['manual','checklist','addEvent','altDetail','annualDetail'];
+      const permLabels=['매뉴얼','확인사항','일정등록','대체내역','연차내역'];
+      h+=`<div class="nbox blue" style="margin-bottom:8px">등급별 기본 권한 + 개인별 오버라이드 가능.</div>`;
+      MEM.filter(m=>m.grade!==1).forEach(m=>{
+        h+=`<div class="panel" style="margin-bottom:6px"><div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+          <div class="av ${m.av}" style="width:26px;height:26px;font-size:9px">${m.ini}</div>
+          <div style="font-size:12px;font-weight:700;flex:1">${m.name}</div>
+          <select onchange="changeGrade('${m.name}',this.value)" class="fsel" style="width:auto;padding:4px 7px;font-size:10px">
+            ${[2,3,4,5,6,7].map(g=>`<option value="${g}"${m.grade===g?' selected':''}>${GRADE_LABEL[g]}</option>`).join('')}
+          </select>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">`;
+        permKeys.forEach((k,i)=>{
+          const gd=GROUP_PERMS[m.grade][k];const pp=m.perms[k];
+          const eff=pp===true?true:pp===false?false:!!gd;
+          const lbl=pp!==undefined?'개인':'기본';
+          h+=`<div style="display:flex;flex-direction:column;align-items:center;gap:1px">
+            <div style="font-size:9px;color:var(--gray)">${permLabels[i]}</div>
+            <button onclick="togglePerm('${m.name}','${k}')"
+              style="font-size:9px;padding:2px 6px;border-radius:8px;font-weight:600;border:none;cursor:pointer;background:${eff?'var(--green-l)':'var(--red-l)'};color:${eff?'var(--green-d)':'var(--red)'}">
+              ${eff?'허용':'차단'}<br><span style="font-size:8px;opacity:.6">${lbl}</span>
+            </button>
+          </div>`;
+        });
+        h+=`</div></div>`;
+      });
+    }
+    else if(adminTab==='security'){
+      h+=`<div class="nbox blue" style="margin-bottom:8px">매뉴얼 문서별 열람 등급을 설정합니다.</div>`;
+      ['출고','입고','반품','반출','설비','운영'].forEach(proc=>{
+        const d=MANUALS[proc];if(!d?.docs?.length)return;
+        h+=`<div class="pnltitle" style="margin:10px 0 5px 2px">${proc}</div>`;
+        d.docs.forEach((doc,i)=>{
+          h+=`<div class="panel" style="padding:9px 13px;margin-bottom:5px;display:flex;align-items:center;gap:8px">
+            <div style="flex:1"><div style="font-size:12px;font-weight:700">${doc.title}</div>
+            <div style="font-size:10px;color:var(--gray);margin-top:1px">현재: ${doc.needGrade?GRADE_LABEL[doc.needGrade]+' 이상':'전체 공개'}</div></div>
+            <select onchange="setDocGrade('${proc}',${i},this.value)" class="fsel" style="width:auto;padding:4px 7px;font-size:10px">
+              <option value=""${!doc.needGrade?' selected':''}>전체 공개</option>
+              ${[2,3,4,5,6,7].map(g=>`<option value="${g}"${doc.needGrade===g?' selected':''}>${GRADE_LABEL[g]} 이상</option>`).join('')}
+            </select>
+          </div>`;
+        });
+      });
+    }
+    else if(adminTab==='members'){
+      h+=`<div class="nbox amber" style="margin-bottom:8px">⚠️ 퇴사 계정 삭제 시 계정은 제거되고, 기록·일정 데이터는 유지됩니다.</div>`;
+      MEM.filter(m=>m.grade!==1).forEach(m=>{
+        const anSt=annualStats(m.name);
+        h+=`<div class="panel" style="padding:10px 13px;margin-bottom:6px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <div class="av ${m.av}" style="width:28px;height:28px;font-size:9px">${m.ini}</div>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:700">${m.name}</div>
+              <div style="font-size:9px;color:var(--gray)">${m.role} · 연차 잔여 ${anSt.remaining}일</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <select onchange="changeGrade('${m.name}',this.value)" class="fsel" style="flex:1;padding:6px 8px;font-size:11px">
+              ${[2,3,4,5,6,7].map(g=>`<option value="${g}"${m.grade===g?' selected':''}>${GRADE_LABEL[g]}</option>`).join('')}
+            </select>
+            <button onclick="deleteMember('${m.name}')" class="rbtn" style="padding:6px 10px;font-size:11px;flex-shrink:0">🗑 삭제</button>
+          </div>
+        </div>`;
+      });
+    }
+    document.getElementById('admin-cnt').innerHTML=h;
+  } else {
+    // 일반 사용자: PIN 변경만
+    document.getElementById('admin-cnt').innerHTML=`
+      <div class="panel">
+        <div class="pnltitle">개인 설정</div>
+        <div class="nbox blue" style="margin-bottom:12px">현재 계정: <b>${cu.name}</b> (${GRADE_LABEL[cu.grade]})</div>
+        <div class="flbl">현재 PIN</div>
+        <input type="password" id="pin-cur" class="finp" placeholder="현재 PIN 4자리" maxlength="4">
+        <div class="flbl" style="margin-top:8px">새 PIN</div>
+        <input type="password" id="pin-new" class="finp" placeholder="새 PIN 4자리" maxlength="4">
+        <div class="flbl" style="margin-top:8px">새 PIN 확인</div>
+        <input type="password" id="pin-new2" class="finp" placeholder="새 PIN 다시 입력" maxlength="4">
+        <button onclick="changePIN()" class="submit-btn" style="margin-top:12px">PIN 변경</button>
+        <div id="pin-msg" style="font-size:11px;text-align:center;margin-top:6px;min-height:14px"></div>
+      </div>`;
+  }
+}
+function changePIN(){
+  const cur=document.getElementById('pin-cur')?.value;
+  const nw=document.getElementById('pin-new')?.value;
+  const nw2=document.getElementById('pin-new2')?.value;
+  const msg=document.getElementById('pin-msg');
+  if(cur!==cu.p){msg.style.color='var(--red)';msg.textContent='현재 PIN이 틀렸습니다';return;}
+  if(nw.length!==4){msg.style.color='var(--red)';msg.textContent='새 PIN은 4자리여야 합니다';return;}
+  if(nw!==nw2){msg.style.color='var(--red)';msg.textContent='새 PIN이 일치하지 않습니다';return;}
+  const m=MEM.find(x=>x.name===cu.name);if(m){m.p=nw;cu.p=nw;}
+  msg.style.color='var(--green-d)';msg.textContent='✓ PIN이 변경됐습니다';
+}
+function switchAdminTab(t){adminTab=t;renderAdminSet();}
+function saveAnnual(name){
+  const v=parseInt(document.getElementById('an-'+name)?.value)||0;
+  ANNUAL_INIT[name]=v;
+  const msg=document.getElementById('amsg-'+name);
+  if(msg){msg.textContent='✓ '+v+'일로 저장';setTimeout(()=>{if(msg)msg.textContent='';},2000);}
+}
+function togglePerm(name,key){
+  const m=MEM.find(x=>x.name===name);if(!m)return;
+  const gd=GROUP_PERMS[m.grade][key];const pp=m.perms[key];
+  if(pp===undefined)m.perms[key]=!gd;
+  else if(pp===!gd)m.perms[key]=gd;
+  else delete m.perms[key];
+  renderAdminSet();
+}
+function changeGrade(name,g){const m=MEM.find(x=>x.name===name);if(m){m.grade=parseInt(g);m.perms={};}renderAdminSet();}
+function deleteMember(name){
+  if(!confirm(name+' 계정을 삭제하시겠습니까?\n\n삭제된 계정은 복구할 수 없습니다.\n일정 및 기록 데이터는 유지됩니다.'))return;
+  const idx=MEM.findIndex(m=>m.name===name);
+  if(idx>-1){
+    MEM.splice(idx,1);
+    // 마지막 저장 계정이 삭제된 경우 초기화
+    try{if(localStorage.getItem('wh_last_user')===name)localStorage.removeItem('wh_last_user');}catch(e){}
+    renderAdminSet();
+    const admin=MEM.find(m=>m.grade===1);
+    if(admin){
+      NOTIFS.push({id:nextNotifId++,type:'system',title:'계정 삭제',body:name+' 계정이 삭제됐습니다.',time:new Date().getHours()+'시',read:false,to:'관리자'});
+    }
+  }
+}
+function setDocGrade(proc,idx,val){if(MANUALS[proc]?.docs?.[idx])MANUALS[proc].docs[idx].needGrade=val?parseInt(val):null;renderAdminSet();}
+
+// ═══════════════════════════ ADD EVENT ═══════════════════════════
+function goAdd(){
+  show('s-add');
+  document.getElementById('add-title').textContent='일정 등록';
+  const isA=cu.grade===1;
+  const pOpts=isA?MEM.filter(m=>m.grade!==1).map(m=>`<option value="${m.name}">${m.name}</option>`).join(''):`<option value="${cu.name}">${cu.name}</option>`;
+  const today=`${cy}-${String(cm+1).padStart(2,'0')}-${String(sd).padStart(2,'0')}`;
+  document.getElementById('add-cnt').innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:10px;padding:2px">
+      ${isA?`<div><div class="flbl">대상자</div><select id="ap" class="fsel">${pOpts}</select></div>`:''}
+      <div><div class="flbl">일정 종류</div>
+        <select id="at" class="fsel" onchange="onAddTC()">
+          <option value="work">휴일근무 (→ 대체휴무 자동 적립)</option>
+          <option value="annual">연차</option>
+          <option value="alt-off">대체휴무 사용</option>
+          ${isA?'<option value="center">센터 일정</option><option value="op">운영공지</option>':''}
+        </select></div>
+      <div id="add-notice" class="nbox amber">휴일근무 등록 시 대체휴무 1일 자동 적립 (FIFO)</div>
+      ${isA?'<div id="title-wrap" style="display:none"><div class="flbl">일정/공지 명칭</div><input type="text" id="atitle" class="finp" placeholder="예: 향수 샘플 동봉 출고"></div>':''}
+      <div><div class="flbl">시작 날짜</div><input type="date" id="ad1" value="${today}" class="finp"></div>
+      <div id="end-wrap" style="display:none"><div class="flbl">종료 날짜</div><input type="date" id="ad2" value="${today}" class="finp"></div>
+      <div id="time-wrap" style="display:none"><div class="flbl">시간</div><input type="text" id="atime" class="finp" placeholder="예: 10:00~12:00"></div>
+      <div id="desc-wrap" style="display:none"><div class="flbl">내용</div><textarea id="adesc" class="ftarea" rows="3" placeholder="상세 내용"></textarea></div>
+      <div id="cl-link-wrap" style="display:none"><div class="flbl">연계 확인사항 (선택)</div>
+        <select id="acl" class="fsel"><option value="">없음</option>${CHECKLISTS.map(c=>`<option value="${c.id}">${c.process} — ${c.title}</option>`).join('')}</select></div>
+      <div id="sub-wrap" style="display:none">
+        <div class="flbl">대체자 지정 (선택)</div>
+        <select id="a-sub" class="fsel">
+          <option value="">대체자 없음</option>
+          ${MEM.filter(m=>m.approved!==false&&m.name!==cu.name).map(m=>`<option value="${m.name}">${m.name}</option>`).join('')}
+          <option value="__other__">기타 (직접 입력)</option>
+        </select>
+        <input type="text" id="a-sub-txt" class="finp" style="display:none;margin-top:6px" placeholder="대체자 이름 직접 입력">
+      </div>
+      <button onclick="doAdd()" class="submit-btn">등록하기</button>
+      <div id="add-msg" style="font-size:11px;text-align:center;margin-top:4px;min-height:14px"></div>
+    </div>`;
+}
+function onSubChange(){
+  const v=document.getElementById('a-sub')?.value;
+  const cw=document.getElementById('sub-custom-wrap');
+  if(cw)cw.style.display=v==='기타'?'block':'none';
+}
+function onAddTC(){
+  const t=document.getElementById('at')?.value;
+  document.getElementById('add-notice').style.display=t==='work'?'block':'none';
+  const sw=document.getElementById('sub-wrap');
+  if(sw)sw.style.display=(t==='annual'||t==='alt-off')?'block':'none';
+  const aSubEl=document.getElementById('a-sub');
+  if(aSubEl)aSubEl.onchange=function(){var txt=document.getElementById('a-sub-txt');if(txt)txt.style.display=this.value==='__other__'?'block':'none';};
+
+  const ew=document.getElementById('end-wrap');if(ew)ew.style.display=(t==='annual'||t==='center'||t==='op')?'block':'none';
+  const tw=document.getElementById('time-wrap');if(tw)tw.style.display=(t==='center'||t==='op')?'block':'none';
+  const dw=document.getElementById('desc-wrap');if(dw)dw.style.display=(t==='center'||t==='op')?'block':'none';
+  const clw=document.getElementById('cl-link-wrap');if(clw)clw.style.display=(t==='center'||t==='op')?'block':'none';
+  const titw=document.getElementById('title-wrap');if(titw)titw.style.display=(t==='center'||t==='op')?'block':'none';
+}
+function doAdd(){
+  const t=document.getElementById('at')?.value;
+  const dv1=document.getElementById('ad1')?.value;
+  const dv2El=document.getElementById('ad2');const dv2=dv2El&&(t==='annual'||t==='center'||t==='op')?dv2El.value:dv1;
+  if(!dv1){document.getElementById('add-msg').textContent='날짜를 선택해주세요';return;}
+  const p1=dv1.split('-').map(Number),p2=dv2.split('-').map(Number);
+  const d1=[p1[0],p1[1]-1,p1[2]],d2=[p2[0],p2[1]-1,p2[2]];
+  const apEl=document.getElementById('ap');const who=apEl?apEl.value:cu.name;
+  const titleEl=document.getElementById('atitle');const timeEl=document.getElementById('atime');
+  const descEl=document.getElementById('adesc');const clEl=document.getElementById('acl');
+  const clId=clEl?.value?parseInt(clEl.value):null;
+  const lbls={work:'휴일근무',annual:'연차','alt-off':'대체휴무',center:'센터일정',op:'운영공지'};
+  const customTitle=titleEl?.value||'';
+  if(t==='annual'){const days=Math.round((new Date(d2[0],d2[1],d2[2])-new Date(d1[0],d1[1],d1[2]))/86400000)+1;if(days>annualStats(who).remaining){document.getElementById('add-msg').textContent='연차 잔여 부족';return;}}
+  if(t==='alt-off'&&altStats(who).remaining<=0){document.getElementById('add-msg').textContent='대체휴무 잔여 없음';return;}
+  const subEl=document.getElementById('a-sub');
+  const aSubVal=aSubEl?aSubEl.value:'';
+  const aSubTxt=document.getElementById('a-sub-txt');
+  const substitute=aSubVal==='__other__'?(aSubTxt?aSubTxt.value.trim():''):aSubVal;
+  const newEv={id:nextSchId++,who:t==='center'||t==='op'?'운영':who,type:t,lbl:customTitle||lbls[t],title:customTitle||lbls[t],s:d1,e:d2,time:timeEl?.value||'',desc:descEl?.value||'',checklistIds:clId?[clId]:[],manualIds:[],substitute};
+  SCH.push(newEv);
+  if(t==='work'){const ad=new Date(d1[0],d1[1],d1[2]+7);SCH.push({id:nextSchId++,who,type:'alt-off',lbl:'대체휴무',s:[ad.getFullYear(),ad.getMonth(),ad.getDate()],e:[ad.getFullYear(),ad.getMonth(),ad.getDate()],fromId:newEv.id,auto:true});}
+  if(t==='center'||t==='op'){NOTIFS.push({id:nextNotifId++,type:'event',title:'새 일정: '+(customTitle||lbls[t]),body:fmtRange(d1,d2)+(timeEl?.value?' · '+timeEl.value:''),time:new Date().getHours()+'시',read:false,to:'all'});updateBadge();}
+  document.getElementById('add-msg').style.color='var(--green-d)';
+  document.getElementById('add-msg').textContent='등록 완료!';
+  setTimeout(goCal,800);
+}
+
+// ═══════════════════════════ INIT ═══════════════════════════
+// 시작 화면
+</script>
+
+<script>
+// Service Worker 등록 (오프라인 지원)
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    // 인라인 SW 등록
+    var swCode = `
+self.addEventListener('install', function(e){
+  e.waitUntil(
+    caches.open('sendbooster-v1').then(function(cache){
+      return cache.addAll([location.href]);
+    })
+  );
+});
+self.addEventListener('fetch', function(e){
+  e.respondWith(
+    caches.match(e.request).then(function(r){
+      return r || fetch(e.request).catch(function(){return caches.match(location.href);});
+    })
+  );
+});
+`;
+    var blob = new Blob([swCode], {type:'application/javascript'});
+    var swUrl = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(swUrl)
+      .then(function(r){console.log('SW 등록 완료');})
+      .catch(function(e){console.log('SW 등록 실패 (로컬파일 환경):', e.message);});
+  });
+}
+
+// iOS 홈화면 추가 안내 배너
+window.addEventListener('load', function(){
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isStandalone = window.navigator.standalone === true;
+  var shown = localStorage.getItem('pwa_banner_shown');
+  if(isIOS && !isStandalone && !shown){
+    setTimeout(function(){
+      var banner = document.createElement('div');
+      banner.id = 'pwa-banner';
+      banner.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#1a6ef5;color:#fff;padding:12px 16px;z-index:9999;font-family:-apple-system,sans-serif;font-size:13px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 -2px 10px rgba(0,0,0,.2)';
+      banner.innerHTML = '<div><b>홈 화면에 추가하기</b><br><span style="font-size:11px;opacity:.85">Safari → 공유 버튼 → 홈 화면에 추가</span></div><button onclick="localStorage.setItem('pwa_banner_shown','1');this.parentNode.remove()" style="background:rgba(255,255,255,.25);border:none;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer">닫기</button>';
+      document.body.appendChild(banner);
+    }, 2000);
+  }
+  // Android Chrome 설치 프롬프트
+  var deferredPrompt;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    if(!localStorage.getItem('pwa_banner_shown')){
+      var banner2 = document.createElement('div');
+      banner2.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#1a6ef5;color:#fff;padding:12px 16px;z-index:9999;font-family:-apple-system,sans-serif;font-size:13px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 -2px 10px rgba(0,0,0,.2)';
+      banner2.innerHTML = '<div><b>앱으로 설치하기</b><br><span style="font-size:11px;opacity:.85">홈 화면에 추가하면 앱처럼 사용 가능</span></div><button id="pwa-install-btn" style="background:rgba(255,255,255,.25);border:none;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;margin-left:8px">설치</button><button onclick="localStorage.setItem('pwa_banner_shown','1');this.parentNode.remove()" style="background:none;border:none;color:rgba(255,255,255,.7);padding:6px;cursor:pointer">✕</button>';
+      document.body.appendChild(banner2);
+      document.getElementById('pwa-install-btn').addEventListener('click', function(){
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function(){
+          localStorage.setItem('pwa_banner_shown','1');
+          banner2.remove();
+        });
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>
